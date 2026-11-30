@@ -1,0 +1,211 @@
+{
+  "comun": {
+    "contacto": {
+      "correo": "linavane06@gmail.com",
+      "instagram": "vanelly_row_",
+      "instagramUrl": "https://www.instagram.com/vanelly_row_/"
+    }
+  },
+  "es": {
+    "meta": {
+      "titulo": "Lina Rodríguez · Creadora audiovisual",
+      "tituloProyecto": "{proyecto} · Lina Rodríguez"
+    },
+    "nav": {
+      "saltar": "Saltar al contenido",
+      "etiqueta": "Secciones",
+      "proyectos": "Proyectos",
+      "fotografia": "Fotografía",
+      "ladob": "Lado B",
+      "contacto": "Contacto"
+    },
+    "idioma": {
+      "boton": "EN",
+      "etiqueta": "Ver la página en inglés"
+    },
+    "marca": {
+      "oficio": "Creadora audiovisual"
+    },
+    "portada": {
+      "oficio": "Creadora audiovisual multidisciplinar, con una mirada sensible, inquieta y contemporánea.",
+      "creditos": [
+        "Dirección",
+        "Imagen · Sonido",
+        "Creación de contenido",
+        "Bogotá, Colombia"
+      ],
+      "practica": "Busco práctica profesional a partir de 2027"
+    },
+    "reel": {
+      "titulo": "Reel",
+      "pendiente": "Estoy montando mi reel. Muy pronto, aquí.",
+      "etiqueta": "Reel · 1–2 min"
+    },
+    "proyectos": {
+      "titulo": "Proyectos",
+      "destacado": "Proyecto destacado",
+      "ver": "Ver proyecto",
+      "volver": "Volver a proyectos",
+      "siguiente": "Siguiente proyecto",
+      "rol": "Mi rol",
+      "formato": "Formato",
+      "fecha": "Fecha",
+      "videoPendiente": "Video pendiente",
+      "enlace": "Ver más",
+      "noEncontrado": "No encontré ese proyecto.",
+      "galeria": "Fotos del proyecto"
+    },
+    "fotografia": {
+      "titulo": "Fotografía",
+      "intro": "Stills de set, fotos editoriales y un viaje que guardo como un diario. Lo que veo cuando no estoy rodando.",
+      "etiquetaTira": "Fotografías, se desplaza hacia los lados"
+    },
+    "sobre": {
+      "titulo": "Sobre mí",
+      "retratoAlt": "Retrato de Lina Rodríguez (foto pendiente)",
+      "parrafos": [
+        "Soy Lina Rodríguez. Estudio Cine y Televisión en la Universidad Jorge Tadeo Lozano, en Bogotá, y estoy en séptimo semestre.",
+        "Me apasiona explorar las posibilidades de la imagen y el sonido para construir narrativas con identidad, sensibilidad y personalidad. Me interesa cómo el arte y el color crean contrastes en los personajes, y me gusta moverme entre el cine de autor y el lenguaje del videoclip: color, luz, movimiento, montaje y música.",
+        "He dirigido, producido, editado, grabado sonido directo y hecho fotografía en set. Hoy me interesan especialmente la creación de contenido, la fotografía y el sonido."
+      ],
+      "areasTitulo": "Lo que hago",
+      "areas": [
+        "Dirección",
+        "Producción audiovisual",
+        "Edición, montaje y postproducción",
+        "Cámara",
+        "Sonido directo y musicalización",
+        "Fotografía fija y behind the scenes",
+        "Contenido para redes"
+      ],
+      "herramientasTitulo": "Con qué trabajo",
+      "herramientas": [
+        { "grupo": "Edición", "items": "Premiere Pro, DaVinci Resolve, Audition, CapCut" },
+        { "grupo": "Cámara", "items": "Sony, Blackmagic" },
+        { "grupo": "Sonido", "items": "Grabadoras Tascam y Zoom" },
+        { "grupo": "Luz", "items": "ARRI, Nanlite y tungsteno" }
+      ],
+      "idiomasTitulo": "Idiomas",
+      "idiomas": [
+        "Español · nativo",
+        "Inglés · B1"
+      ]
+    },
+    "ladob": {
+      "titulo": "Lado B",
+      "etiqueta": "Proyecto personal",
+      "enlace": "Escúchame en Instagram"
+    },
+    "contacto": {
+      "titulo": "Hablemos",
+      "texto": "Si tienes una práctica, un proyecto o una idea, escríbeme.",
+      "correoEtiqueta": "Correo",
+      "instagramEtiqueta": "Instagram"
+    },
+    "pie": {
+      "derechos": "Lina Vanessa Rodríguez Ovalle",
+      "hecho": "Hecho en Bogotá"
+    }
+  },
+  "en": {
+    "meta": {
+      "titulo": "Lina Rodríguez · Audiovisual creator",
+      "tituloProyecto": "{proyecto} · Lina Rodríguez"
+    },
+    "nav": {
+      "saltar": "Skip to content",
+      "etiqueta": "Sections",
+      "proyectos": "Projects",
+      "fotografia": "Photography",
+      "ladob": "B-side",
+      "contacto": "Contact"
+    },
+    "idioma": {
+      "boton": "ES",
+      "etiqueta": "View the page in Spanish"
+    },
+    "marca": {
+      "oficio": "Audiovisual creator"
+    },
+    "portada": {
+      "oficio": "A multidisciplinary audiovisual creator with a sensitive, restless and contemporary eye.",
+      "creditos": [
+        "Directing",
+        "Image · Sound",
+        "Content creation",
+        "Bogotá, Colombia"
+      ],
+      "practica": "Looking for a professional internship from 2027"
+    },
+    "reel": {
+      "titulo": "Reel",
+      "pendiente": "I'm cutting my reel. Coming soon, right here.",
+      "etiqueta": "Reel · 1–2 min"
+    },
+    "proyectos": {
+      "titulo": "Projects",
+      "destacado": "Featured project",
+      "ver": "See project",
+      "volver": "Back to projects",
+      "siguiente": "Next project",
+      "rol": "My role",
+      "formato": "Format",
+      "fecha": "Date",
+      "videoPendiente": "Video coming soon",
+      "enlace": "See more",
+      "noEncontrado": "I couldn't find that project.",
+      "galeria": "Project photos"
+    },
+    "fotografia": {
+      "titulo": "Photography",
+      "intro": "On-set stills, editorial photos and a trip I keep like a diary. What I see when I'm not shooting.",
+      "etiquetaTira": "Photographs, scrolls sideways"
+    },
+    "sobre": {
+      "titulo": "About me",
+      "retratoAlt": "Portrait of Lina Rodríguez (photo coming soon)",
+      "parrafos": [
+        "I'm Lina Rodríguez. I study Film and Television at Universidad Jorge Tadeo Lozano in Bogotá, and I'm in my seventh semester.",
+        "I love exploring what image and sound can do to build stories with identity, sensitivity and personality. I'm interested in how art and color create contrasts in characters, and I like moving between auteur cinema and the language of music videos: color, light, movement, editing and music.",
+        "I've directed, produced, edited, recorded location sound and shot stills on set. Right now I'm especially drawn to content creation, photography and sound."
+      ],
+      "areasTitulo": "What I do",
+      "areas": [
+        "Directing",
+        "Audiovisual production",
+        "Editing and post-production",
+        "Camera",
+        "Location sound and music",
+        "Stills and behind the scenes",
+        "Social media content"
+      ],
+      "herramientasTitulo": "What I work with",
+      "herramientas": [
+        { "grupo": "Editing", "items": "Premiere Pro, DaVinci Resolve, Audition, CapCut" },
+        { "grupo": "Camera", "items": "Sony, Blackmagic" },
+        { "grupo": "Sound", "items": "Tascam and Zoom recorders" },
+        { "grupo": "Light", "items": "ARRI, Nanlite and tungsten" }
+      ],
+      "idiomasTitulo": "Languages",
+      "idiomas": [
+        "Spanish · native",
+        "English · B1"
+      ]
+    },
+    "ladob": {
+      "titulo": "B-side",
+      "etiqueta": "Personal project",
+      "enlace": "Listen on Instagram"
+    },
+    "contacto": {
+      "titulo": "Let's talk",
+      "texto": "If you have an internship, a project or an idea, write to me.",
+      "correoEtiqueta": "Email",
+      "instagramEtiqueta": "Instagram"
+    },
+    "pie": {
+      "derechos": "Lina Vanessa Rodríguez Ovalle",
+      "hecho": "Made in Bogotá"
+    }
+  }
+}
