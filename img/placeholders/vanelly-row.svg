@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Foto pendiente: Vanelly Row">
+  <rect width="800" height="1000" fill="#1E181E"/>
+  <circle cx="280" cy="450" r="420" fill="#2C242C"/>
+  <polygon points="416,120 720,80 704,620 440,660" fill="#F5D03B" opacity="0.92"/>
+  <text x="48" y="860" font-family="Courier New, monospace" font-size="50" fill="#F3ECDD" letter-spacing="4">FOTO PENDIENTE</text>
+  <text x="48" y="930" font-family="Courier New, monospace" font-size="40" fill="#F5D03B">Vanelly Row</text>
+</svg>

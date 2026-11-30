@@ -1,0 +1,151 @@
+{
+  "reel": "",
+  "proyectos": [
+    {
+      "id": "volvernos-raiz",
+      "destacado": true,
+      "tipo": "audiovisual",
+      "titulo": "Volvernos Raíz",
+      "formato": { "es": "Documental", "en": "Documentary" },
+      "fechas": { "es": "Marzo 2026", "en": "March 2026" },
+      "rol": { "es": "Dirección, producción, edición y montaje", "en": "Director, producer and editor" },
+      "descripcion": {
+        "es": "Un documental que hice de principio a fin durante cuatro meses: lo dirigí, lo produje, lo edité y lo monté. [Sinopsis pendiente: una o dos frases sobre de qué trata.]",
+        "en": "A documentary I made from start to finish over four months: I directed, produced and edited it. [Synopsis pending: one or two lines about what it's about.]"
+      },
+      "logro": { "es": "Seleccionado por el Comité de Muestras de la Tadeo", "en": "Selected by the Tadeo Screenings Committee" },
+      "youtube": "",
+      "imagen": "img/placeholders/volvernos-raiz.svg",
+      "alt": { "es": "Imagen pendiente de Volvernos Raíz", "en": "Volvernos Raíz image coming soon" },
+      "enlace": "",
+      "galeria": []
+    },
+    {
+      "id": "condenada",
+      "destacado": false,
+      "tipo": "audiovisual",
+      "titulo": "Condenada",
+      "formato": { "es": "Serie", "en": "Series" },
+      "fechas": { "es": "Octubre – noviembre 2026", "en": "October – November 2026" },
+      "rol": { "es": "Fotografía fija y behind the scenes", "en": "Stills and behind the scenes" },
+      "descripcion": {
+        "es": "Hice la fotografía fija y el behind the scenes para la promoción de la serie. [Sinopsis pendiente.]",
+        "en": "I shot the stills and behind the scenes for the series promotion. [Synopsis pending.]"
+      },
+      "logro": { "es": "", "en": "" },
+      "youtube": "",
+      "imagen": "img/placeholders/condenada.svg",
+      "alt": { "es": "Still pendiente de Condenada", "en": "Condenada still coming soon" },
+      "enlace": "",
+      "galeria": []
+    },
+    {
+      "id": "botones",
+      "destacado": false,
+      "tipo": "audiovisual",
+      "titulo": "Botones",
+      "formato": { "es": "Cortometraje de ficción", "en": "Fiction short film" },
+      "fechas": { "es": "Noviembre 2025", "en": "November 2025" },
+      "rol": { "es": "Dirección", "en": "Director" },
+      "descripcion": {
+        "es": "Dirigí este cortometraje durante tres meses en la Tadeo: dirección de actores, puesta en escena y coordinación del equipo técnico. [Sinopsis pendiente.]",
+        "en": "I directed this short film over three months at the Tadeo: working with actors, staging and coordinating the crew. [Synopsis pending.]"
+      },
+      "logro": { "es": "", "en": "" },
+      "youtube": "",
+      "imagen": "img/placeholders/botones.svg",
+      "alt": { "es": "Imagen pendiente de Botones", "en": "Botones image coming soon" },
+      "enlace": "",
+      "galeria": []
+    },
+    {
+      "id": "caceria",
+      "destacado": false,
+      "tipo": "audiovisual",
+      "titulo": "Cacería",
+      "formato": { "es": "Serie web", "en": "Web series" },
+      "fechas": { "es": "Noviembre 2023", "en": "November 2023" },
+      "rol": { "es": "Sonido directo y musicalización", "en": "Location sound and music" },
+      "descripcion": {
+        "es": "Grabé el sonido directo y musicalicé esta serie web, un proyecto de seis meses en la Universidad Manuela Beltrán. [Sinopsis pendiente.]",
+        "en": "I recorded location sound and chose the music for this web series, a six-month project at Universidad Manuela Beltrán. [Synopsis pending.]"
+      },
+      "logro": { "es": "", "en": "" },
+      "youtube": "",
+      "imagen": "img/placeholders/caceria.svg",
+      "alt": { "es": "Imagen pendiente de Cacería", "en": "Cacería image coming soon" },
+      "enlace": "",
+      "galeria": []
+    },
+    {
+      "id": "dt4-films",
+      "destacado": false,
+      "tipo": "audiovisual",
+      "titulo": "DT4 Films",
+      "formato": { "es": "Productora", "en": "Production company" },
+      "fechas": { "es": "Octubre 2026 – hoy", "en": "October 2026 – present" },
+      "rol": { "es": "Social media manager y creación de contenido", "en": "Social media manager and content creator" },
+      "descripcion": {
+        "es": "Manejo las redes de la productora y creo su contenido.",
+        "en": "I run the production company's social media and create its content."
+      },
+      "logro": { "es": "", "en": "" },
+      "youtube": "",
+      "imagen": "img/placeholders/dt4-films.svg",
+      "alt": { "es": "Imagen pendiente de DT4 Films", "en": "DT4 Films image coming soon" },
+      "enlace": "https://www.instagram.com/dt4_films/",
+      "galeria": []
+    },
+    {
+      "id": "vanelly-row",
+      "destacado": false,
+      "tipo": "personal",
+      "titulo": "Vanelly Row",
+      "formato": { "es": "Covers musicales", "en": "Music covers" },
+      "fechas": { "es": "2024 – hoy", "en": "2024 – present" },
+      "rol": { "es": "Voz y creación", "en": "Vocals and creation" },
+      "descripcion": {
+        "es": "La música y el canto son parte de mi identidad creativa. En Vanelly Row comparto covers en Instagram, y cantar me ha dado sensibilidad hacia el sonido, el ritmo y la expresión. Eso lo llevo a todo lo que hago con imagen y sonido.",
+        "en": "Music and singing are part of my creative identity. On Vanelly Row I share covers on Instagram, and singing has given me a sensitivity to sound, rhythm and expression. I bring that to everything I do with image and sound."
+      },
+      "logro": { "es": "", "en": "" },
+      "youtube": "",
+      "imagen": "img/placeholders/vanelly-row.svg",
+      "alt": { "es": "Imagen pendiente de Vanelly Row", "en": "Vanelly Row image coming soon" },
+      "enlace": "https://www.instagram.com/vanelly_row_/",
+      "galeria": []
+    }
+  ],
+  "fotos": [
+    {
+      "imagen": "img/placeholders/foto-condenada-1.svg",
+      "alt": { "es": "Still pendiente de Condenada", "en": "Condenada still coming soon" },
+      "pie": { "es": "Condenada · still", "en": "Condenada · still" }
+    },
+    {
+      "imagen": "img/placeholders/foto-editorial-1.svg",
+      "alt": { "es": "Foto editorial pendiente", "en": "Editorial photo coming soon" },
+      "pie": { "es": "Editorial", "en": "Editorial" }
+    },
+    {
+      "imagen": "img/placeholders/foto-viaje-1.svg",
+      "alt": { "es": "Foto de viaje pendiente", "en": "Travel photo coming soon" },
+      "pie": { "es": "Viaje", "en": "Travel" }
+    },
+    {
+      "imagen": "img/placeholders/foto-condenada-2.svg",
+      "alt": { "es": "Behind the scenes pendiente de Condenada", "en": "Condenada behind the scenes coming soon" },
+      "pie": { "es": "Condenada · behind the scenes", "en": "Condenada · behind the scenes" }
+    },
+    {
+      "imagen": "img/placeholders/foto-editorial-2.svg",
+      "alt": { "es": "Foto editorial pendiente", "en": "Editorial photo coming soon" },
+      "pie": { "es": "Editorial", "en": "Editorial" }
+    },
+    {
+      "imagen": "img/placeholders/foto-viaje-2.svg",
+      "alt": { "es": "Foto de viaje pendiente", "en": "Travel photo coming soon" },
+      "pie": { "es": "Viaje", "en": "Travel" }
+    }
+  ]
+}
