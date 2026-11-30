@@ -1,0 +1,14 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Herramientas
+node_modules/
+.vercel/
+.env
+.env.*
+
+# Material original con derechos o datos personales: no va al repo público
+*.pdf
+*.jfif
