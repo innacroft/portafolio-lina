@@ -1,17 +1,18 @@
 /*
  * Portafolio de Lina Rodríguez
  * Papel crema de revista collage + tiras de película + subtítulos amarillos.
- * Paleta: morado, amarillo y rojo. Sin gris ni naranja.
+ * Paleta (colorhunt fff4bf-ffbefb-dc95ff-8c56d4): crema, rosa, lila y morado.
+ * El rojo es solo para detalles pequeños. Sin gris ni naranja.
  */
 
 :root {
-  --crema: #F3ECDD;
-  --crema-oscura: #E8DCC2;
+  --crema: #FFF4BF;
   --tinta: #141014;
-  --morado: #5B2A86;
+  --morado: #8C56D4;
   --morado-noche: #24102F;
   --rojo: #C8102E;
-  --amarillo: #F5D03B;
+  --rosa: #FFBEFB;
+  --lila: #DC95FF;
 
   --f-titulo: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
   --f-estarcido: 'Big Shoulders Stencil Display', 'Anton', 'Impact', sans-serif;
@@ -80,7 +81,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .saltar {
   position: absolute; left: 1rem; top: -4rem; z-index: 200;
-  background: var(--amarillo); color: var(--tinta); padding: 0.6rem 1rem; font-weight: 600;
+  background: var(--rosa); color: var(--tinta); padding: 0.6rem 1rem; font-weight: 600;
 }
 .saltar:focus { top: 1rem; }
 
@@ -141,17 +142,17 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 5px 5px 0 var(--amarillo);
+  box-shadow: 5px 5px 0 var(--lila);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.boton:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--amarillo); }
-.boton--claro { background: var(--amarillo); color: var(--tinta); box-shadow: 5px 5px 0 var(--rojo); }
+.boton:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--lila); }
+.boton--claro { background: var(--rosa); color: var(--tinta); box-shadow: 5px 5px 0 var(--rojo); }
 .boton--claro:hover { box-shadow: 7px 7px 0 var(--rojo); }
 
 /* Subtítulo amarillo tipo Wong Kar-wai: siempre sobre fondo oscuro */
 .subtitulo {
   margin: 0;
-  color: var(--amarillo);
+  color: var(--crema);
   font-family: var(--f-texto);
   font-weight: 600;
   font-size: clamp(1rem, 2.2vw, 1.5rem);
@@ -161,8 +162,8 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 
 /* Manchas de color plano, como en la revista collage */
 .mancha { position: absolute; pointer-events: none; clip-path: var(--rasgado); }
-.mancha--amarilla { background: var(--amarillo); }
-.mancha--roja { background: var(--rojo); }
+.mancha--rosa { background: var(--rosa); }
+.mancha--lila { background: var(--lila); }
 .mancha--morada { background: var(--morado); }
 
 /* Borde de papel rasgado */
@@ -200,7 +201,7 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 
 .marca { display: flex; flex-direction: column; text-decoration: none; margin-right: auto; line-height: 1.1; }
 .marca__nombre { font-family: var(--f-titulo); font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.02em; }
-.marca__oficio { font-family: var(--f-maquina); font-size: 0.85rem; color: var(--morado); }
+.marca__oficio { font-family: var(--f-maquina); font-size: 0.85rem; }
 
 .menu ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; }
 .menu a {
@@ -219,14 +220,14 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   min-width: 3rem;
   padding: 0.4rem 0.7rem;
   border: 2px solid var(--tinta);
-  background: var(--amarillo);
+  background: var(--rosa);
   color: var(--tinta);
   font-family: var(--f-estarcido);
   font-size: 1rem;
   letter-spacing: 0.15em;
   cursor: pointer;
 }
-.idioma:hover { background: var(--tinta); color: var(--amarillo); }
+.idioma:hover { background: var(--tinta); color: var(--rosa); }
 
 /* ---------- portada ---------- */
 
@@ -239,8 +240,8 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   isolation: isolate;
 }
 .portada .folio { position: absolute; top: 1rem; right: var(--margen); }
-.portada .mancha--amarilla { z-index: -1; width: clamp(140px, 32vw, 420px); height: clamp(110px, 22vw, 300px); right: 6%; top: 18%; transform: rotate(-4deg); }
-.portada .mancha--roja { z-index: -1; width: clamp(70px, 12vw, 160px); height: clamp(110px, 20vw, 260px); left: 52%; bottom: 8%; transform: rotate(6deg); }
+.portada .mancha--rosa { z-index: -1; width: clamp(140px, 32vw, 420px); height: clamp(110px, 22vw, 300px); right: 6%; top: 18%; transform: rotate(-4deg); }
+.portada .mancha--lila { z-index: -1; width: clamp(70px, 12vw, 160px); height: clamp(110px, 20vw, 260px); left: 52%; bottom: 8%; transform: rotate(6deg); }
 
 .portada__titulo {
   font-family: var(--f-titulo);
@@ -273,14 +274,14 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 }
 .creditos li:nth-child(odd) { transform: translateX(-1.5rem); }
 .creditos li:nth-child(even) { transform: translateX(1.5rem); }
-.creditos li:last-child { margin-top: 0.4rem; font-size: 0.75em; color: var(--morado); }
+.creditos li:last-child { margin-top: 0.4rem; font-size: 0.75em; }
 
 .portada__practica {
   display: inline-block;
   margin: 2rem 0 0;
   padding: 0.35rem 0.75rem;
   background: var(--tinta);
-  color: var(--amarillo);
+  color: var(--rosa);
   font-family: var(--f-maquina);
   transform: rotate(-1.5deg);
 }
@@ -309,9 +310,9 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   justify-content: center;
   padding: 0 1rem clamp(1rem, 4vw, 2.5rem);
   background:
-    radial-gradient(ellipse at 28% 45%, rgba(200, 16, 46, 0.6), transparent 55%),
-    radial-gradient(ellipse at 72% 40%, rgba(91, 42, 134, 0.85), transparent 60%),
-    radial-gradient(ellipse at 55% 90%, rgba(245, 208, 59, 0.18), transparent 50%),
+    radial-gradient(ellipse at 28% 45%, rgba(255, 190, 251, 0.5), transparent 55%),
+    radial-gradient(ellipse at 72% 40%, rgba(140, 86, 212, 0.85), transparent 60%),
+    radial-gradient(ellipse at 55% 90%, rgba(255, 244, 191, 0.18), transparent 50%),
     var(--morado-noche);
   border-top: clamp(10px, 2vw, 22px) solid #000;
   border-bottom: clamp(10px, 2vw, 22px) solid #000;
@@ -408,8 +409,8 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 }
 
 .tarjeta { --acento: var(--morado); position: relative; }
-.tarjeta--roja { --acento: var(--rojo); }
-.tarjeta--amarilla { --acento: var(--amarillo); }
+.tarjeta--rosa { --acento: var(--rosa); }
+.tarjeta--lila { --acento: var(--lila); }
 .tarjeta:nth-child(even) { transform: translateY(1.5rem); }
 
 .tarjeta > a { display: block; text-decoration: none; }
@@ -451,11 +452,11 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   background-position: 0 12px, 0 calc(100% - 12px);
   background-repeat: no-repeat;
   background-attachment: local;
-  scrollbar-color: var(--amarillo) var(--tinta);
+  scrollbar-color: var(--rosa) var(--tinta);
 }
 .tira__cuadro { flex: 0 0 clamp(220px, 38vw, 340px); scroll-snap-align: start; }
 .tira__cuadro img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.tira__cuadro figcaption { margin-top: 0.5rem; color: var(--amarillo); font-family: var(--f-maquina); font-size: 0.85rem; }
+.tira__cuadro figcaption { margin-top: 0.5rem; color: var(--crema); font-family: var(--f-maquina); font-size: 0.85rem; }
 
 /* ---------- sobre mí ---------- */
 
@@ -500,10 +501,10 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 .indice ol, .indice ul { list-style: none; }
 .indice ol { counter-reset: area; }
 .indice ol li { counter-increment: area; }
-.indice ol li::before { content: counter(area, decimal-leading-zero) '  '; font-family: var(--f-maquina); color: var(--morado); white-space: pre; }
+.indice ol li::before { content: counter(area, decimal-leading-zero) '  '; font-family: var(--f-maquina); white-space: pre; }
 .indice li { padding: 0.2rem 0; }
 .indice dl { margin: 0; }
-.indice dt { font-family: var(--f-maquina); color: var(--morado); }
+.indice dt { font-family: var(--f-maquina); }
 .indice dd { margin: 0 0 0.6rem; }
 
 /* ---------- lado B ---------- */
@@ -512,8 +513,8 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   position: relative;
   margin-top: clamp(4rem, 10vw, 8rem);
   padding: clamp(3rem, 8vw, 6rem) var(--margen);
-  background: var(--morado);
-  color: var(--crema);
+  background: var(--lila);
+  color: var(--tinta);
   overflow: hidden;
   isolation: isolate;
 }
@@ -525,7 +526,7 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   font-family: var(--f-titulo);
   font-size: clamp(16rem, 55vw, 44rem);
   line-height: 1;
-  color: var(--amarillo);
+  color: var(--rosa);
   opacity: 0.9;
 }
 .lado-b > h2, .lado-b > div { max-width: var(--ancho); margin: 0 auto; }
@@ -545,11 +546,10 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 .lado-b__texto {
   max-width: 34rem;
   padding: 1.5rem;
-  background: var(--morado);
+  background: var(--lila);
 }
-.lado-b__texto h3 { font-family: var(--f-titulo); font-size: clamp(2rem, 5vw, 3.25rem); text-transform: uppercase; line-height: 1; margin-bottom: 1rem; color: var(--amarillo); }
+.lado-b__texto h3 { font-family: var(--f-titulo); font-size: clamp(2rem, 5vw, 3.25rem); text-transform: uppercase; line-height: 1; margin-bottom: 1rem; }
 .lado-b__texto p { margin: 0 0 1rem; }
-.lado-b .etiqueta { color: var(--crema); }
 
 /* ---------- contacto ---------- */
 
@@ -569,7 +569,7 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   font-family: var(--f-titulo);
   font-weight: 400;
   font-size: clamp(1.75rem, 6.5vw, 4rem);
-  color: var(--rojo);
+  color: var(--morado);
   overflow-wrap: anywhere;
   text-decoration-thickness: 3px;
   text-underline-offset: 0.15em;
@@ -631,9 +631,9 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   color: var(--crema);
   text-decoration: none;
 }
-.siguiente .etiqueta { color: var(--amarillo); }
+.siguiente .etiqueta { color: var(--rosa); }
 .siguiente__titulo { display: block; font-family: var(--f-titulo); font-size: clamp(2rem, 7vw, 4.5rem); line-height: 1; text-transform: uppercase; }
-.siguiente:hover .siguiente__titulo { color: var(--amarillo); }
+.siguiente:hover .siguiente__titulo { color: var(--rosa); }
 
 /* ---------- celular ---------- */
 

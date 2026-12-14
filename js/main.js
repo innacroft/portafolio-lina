@@ -151,7 +151,7 @@
 
     // Tarjetas
     $('[data-tarjetas]').replaceChildren.apply($('[data-tarjetas]'), resto.map(function (p, i) {
-      return el('li', { class: 'tarjeta tarjeta--' + ['morada', 'roja', 'amarilla'][i % 3] },
+      return el('li', { class: 'tarjeta tarjeta--' + ['morada', 'rosa', 'lila'][i % 3] },
         el('a', { href: urlProyecto(p) },
           el('figure', { class: 'tarjeta__imagen rasgado' },
             imagen(p.imagen, loc(p.alt)),
