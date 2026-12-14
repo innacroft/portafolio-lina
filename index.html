@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lina Rodríguez · Creadora audiovisual</title>
-  <meta name="description" content="Portafolio de Lina Rodríguez, creadora audiovisual multidisciplinar en Bogotá: dirección, imagen, sonido y creación de contenido.">
-  <meta name="theme-color" content="#8C56D4">
+  <meta name="description" content="Dirección, imagen, sonido y creación de contenido. Estudiante de Cine y Televisión en Bogotá.">
+  <meta name="theme-color" content="#1C1620">
 
   <!-- Vista previa para WhatsApp, LinkedIn e Instagram. Los crawlers no ejecutan JS: estos textos van aquí. -->
   <meta property="og:type" content="website">
@@ -25,24 +25,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
 <body data-pagina="inicio">
   <a class="saltar" href="#contenido" data-i18n="nav.saltar"></a>
 
+  <!-- La cabecera y el pie se repiten en cada página: si cambias el menú, cámbialo en todos los HTML. -->
   <header class="cabecera">
     <a class="marca" href="./">
       <span class="marca__nombre">Lina Rodríguez</span>
       <span class="marca__oficio" data-i18n="marca.oficio"></span>
     </a>
+    <a class="cabecera__practica" href="contacto.html" data-i18n="portada.practica"></a>
     <nav class="menu" data-i18n-aria-label="nav.etiqueta">
       <ul>
-        <li><a href="#proyectos" data-i18n="nav.proyectos"></a></li>
-        <li><a href="#fotografia" data-i18n="nav.fotografia"></a></li>
-        <li><a href="#lado-b" data-i18n="nav.ladob"></a></li>
-        <li><a href="#contacto" data-i18n="nav.contacto"></a></li>
+        <li><a href="proyectos.html" data-i18n="nav.proyectos"></a></li>
+        <li><a href="fotografia.html" data-i18n="nav.fotografia"></a></li>
+        <li><a href="lado-b.html" data-i18n="nav.ladob"></a></li>
+        <li><a href="sobre-mi.html" data-i18n="nav.sobre"></a></li>
+        <li><a href="contacto.html" data-i18n="nav.contacto"></a></li>
       </ul>
     </nav>
     <button class="idioma" type="button" data-accion="idioma" data-i18n="idioma.boton" data-i18n-aria-label="idioma.etiqueta"></button>
@@ -51,83 +53,22 @@
   <main id="contenido">
     <div class="aviso" data-aviso hidden role="alert"></div>
 
-    <section class="portada" aria-labelledby="portada-titulo">
-      <span class="mancha mancha--rosa" aria-hidden="true"></span>
-      <span class="mancha mancha--lila" aria-hidden="true"></span>
-      <p class="folio">/01</p>
-      <h1 id="portada-titulo" class="portada__titulo"><span>Lina</span> <span>Rodríguez</span></h1>
-      <p class="portada__oficio" data-i18n="portada.oficio"></p>
-      <ul class="creditos" data-lista="portada.creditos"></ul>
-      <p class="portada__practica" data-i18n="portada.practica"></p>
-    </section>
+    <h1 class="oculto">Lina Rodríguez · <span data-i18n="marca.oficio"></span></h1>
 
-    <section id="reel" class="reel" aria-labelledby="reel-titulo">
+    <section class="reel" aria-labelledby="reel-titulo">
       <h2 id="reel-titulo" class="oculto" data-i18n="reel.titulo"></h2>
       <div data-reel></div>
     </section>
 
-    <section id="proyectos" class="seccion" aria-labelledby="proyectos-titulo">
-      <header class="seccion__cabecera">
-        <p class="folio">/02</p>
-        <h2 id="proyectos-titulo" data-i18n="proyectos.titulo"></h2>
-      </header>
-      <article class="destacado" data-destacado></article>
-      <ul class="tarjetas" data-tarjetas></ul>
-    </section>
-
-    <section id="fotografia" class="seccion seccion--foto" aria-labelledby="foto-titulo">
-      <header class="seccion__cabecera">
-        <p class="folio">/03</p>
-        <h2 id="foto-titulo" data-i18n="fotografia.titulo"></h2>
-        <p class="seccion__intro" data-i18n="fotografia.intro"></p>
-      </header>
-      <ul class="tira" data-fotos tabindex="0" data-i18n-aria-label="fotografia.etiquetaTira"></ul>
-    </section>
-
-    <section id="sobre-mi" class="seccion sobre" aria-labelledby="sobre-titulo">
-      <header class="seccion__cabecera">
-        <p class="folio">/04</p>
-        <h2 id="sobre-titulo" data-i18n="sobre.titulo"></h2>
-      </header>
-      <div class="sobre__cuerpo">
-        <figure class="sobre__retrato">
-          <span class="mancha mancha--morada" aria-hidden="true"></span>
-          <img src="img/placeholders/retrato.svg" width="800" height="1000" loading="lazy" data-i18n-alt="sobre.retratoAlt" alt="">
-        </figure>
-        <div class="sobre__texto" data-lista="sobre.parrafos"></div>
-      </div>
-      <div class="indice">
-        <div>
-          <h3 data-i18n="sobre.areasTitulo"></h3>
-          <ol data-lista="sobre.areas"></ol>
-        </div>
-        <div>
-          <h3 data-i18n="sobre.herramientasTitulo"></h3>
-          <dl data-herramientas></dl>
-        </div>
-        <div>
-          <h3 data-i18n="sobre.idiomasTitulo"></h3>
-          <ul data-lista="sobre.idiomas"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="lado-b" class="lado-b" aria-labelledby="ladob-titulo">
-      <span class="lado-b__letra" aria-hidden="true">B</span>
-      <h2 id="ladob-titulo" data-i18n="ladob.titulo"></h2>
-      <div data-lado-b></div>
-    </section>
-
-    <section id="contacto" class="seccion contacto" aria-labelledby="contacto-titulo">
-      <p class="folio">/05</p>
-      <h2 id="contacto-titulo" data-i18n="contacto.titulo"></h2>
-      <p class="contacto__texto" data-i18n="contacto.texto"></p>
-      <dl class="contacto__datos" data-contacto></dl>
+    <section class="seccion seccion--ancha" aria-labelledby="fotogramas-titulo">
+      <h2 id="fotogramas-titulo" class="oculto" data-i18n="proyectos.titulo"></h2>
+      <ul class="fotogramas" data-fotogramas></ul>
     </section>
   </main>
 
   <footer class="pie">
     <p><span data-anio></span> · <span data-i18n="pie.derechos"></span></p>
+    <p data-pie-contacto></p>
     <p data-i18n="pie.hecho"></p>
   </footer>
 

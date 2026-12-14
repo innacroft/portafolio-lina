@@ -16,6 +16,7 @@
       "logro": { "es": "Seleccionado por el Comité de Muestras de la Tadeo", "en": "Selected by the Tadeo Screenings Committee" },
       "youtube": "",
       "imagen": "img/placeholders/volvernos-raiz.svg",
+      "loop": "",
       "alt": { "es": "Imagen pendiente de Volvernos Raíz", "en": "Volvernos Raíz image coming soon" },
       "enlace": "",
       "galeria": []
@@ -35,6 +36,7 @@
       "logro": { "es": "", "en": "" },
       "youtube": "",
       "imagen": "img/placeholders/condenada.svg",
+      "loop": "",
       "alt": { "es": "Still pendiente de Condenada", "en": "Condenada still coming soon" },
       "enlace": "",
       "galeria": []
@@ -54,6 +56,7 @@
       "logro": { "es": "", "en": "" },
       "youtube": "",
       "imagen": "img/placeholders/botones.svg",
+      "loop": "",
       "alt": { "es": "Imagen pendiente de Botones", "en": "Botones image coming soon" },
       "enlace": "",
       "galeria": []
@@ -73,6 +76,7 @@
       "logro": { "es": "", "en": "" },
       "youtube": "",
       "imagen": "img/placeholders/caceria.svg",
+      "loop": "",
       "alt": { "es": "Imagen pendiente de Cacería", "en": "Cacería image coming soon" },
       "enlace": "",
       "galeria": []
@@ -80,7 +84,7 @@
     {
       "id": "dt4-films",
       "destacado": false,
-      "tipo": "audiovisual",
+      "tipo": "experiencia",
       "titulo": "DT4 Films",
       "formato": { "es": "Productora", "en": "Production company" },
       "fechas": { "es": "Octubre 2026 – hoy", "en": "October 2026 – present" },
@@ -92,6 +96,7 @@
       "logro": { "es": "", "en": "" },
       "youtube": "",
       "imagen": "img/placeholders/dt4-films.svg",
+      "loop": "",
       "alt": { "es": "Imagen pendiente de DT4 Films", "en": "DT4 Films image coming soon" },
       "enlace": "https://www.instagram.com/dt4_films/",
       "galeria": []
@@ -111,6 +116,7 @@
       "logro": { "es": "", "en": "" },
       "youtube": "",
       "imagen": "img/placeholders/vanelly-row.svg",
+      "loop": "",
       "alt": { "es": "Imagen pendiente de Vanelly Row", "en": "Vanelly Row image coming soon" },
       "enlace": "https://www.instagram.com/vanelly_row_/",
       "galeria": []

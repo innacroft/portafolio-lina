@@ -26,6 +26,7 @@ Cada proyecto es un bloque que empieza con `{` y termina con `}`. Así se ve uno
   "logro": { "es": "", "en": "" },
   "youtube": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
   "imagen": "img/proyectos/botones.webp",
+  "loop": "",
   "alt": { "es": "Qué se ve en la foto", "en": "What the photo shows" },
   "enlace": "",
   "galeria": []
@@ -43,17 +44,18 @@ Para agregar uno nuevo:
 | Campo | Qué poner |
 |---|---|
 | `id` | Nombre corto, sin espacios ni tildes, con guiones: `mi-corto`. No se puede repetir. Es el link: `proyecto.html?id=mi-corto`. |
-| `destacado` | `true` solo en el proyecto que va grande arriba. Los demás llevan `false`. |
-| `tipo` | `"audiovisual"`, o `"personal"` para lo que va en el Lado B. |
+| `destacado` | `true` solo en el proyecto que va primero y en grande. Los demás llevan `false`. |
+| `tipo` | `"audiovisual"` para las obras, `"personal"` para lo que va en el Lado B y `"experiencia"` para trabajos (como DT4 Films), que salen en Sobre mí. |
 | `titulo` | El nombre del proyecto. |
 | `formato`, `fechas`, `rol` | En español (`es`) y en inglés (`en`). |
 | `descripcion` | Uno o dos párrafos. Para separar párrafos escribe `\n\n` en medio. |
 | `logro` | Una selección, un premio o una muestra. Si no hay, déjalo vacío: `""`. |
 | `youtube` | El link completo del video, como lo copias de YouTube. Vacío si todavía no hay. |
-| `imagen` | La ruta de la foto principal (ver paso 3). |
+| `imagen` | La ruta de la foto principal (ver paso 3). Mejor un fotograma de la obra en formato de cine (16:9). |
+| `loop` | Opcional. Un video corto en silencio (3 a 5 s, `.webm`, menos de 1 MB) que se reproduce al pasar el mouse por la tarjeta. Vacío si no hay. |
 | `alt` | Una frase que describa la foto, para personas que no pueden verla. |
 | `enlace` | Un link externo opcional, como Instagram. Vacío si no hay. |
-| `galeria` | Fotos extra para la página del proyecto (ver abajo). Si no hay, déjalo en `[]`. |
+| `galeria` | Fotos extra para la página del proyecto (ver abajo). También salen como fotogramas en el inicio. Si no hay, déjalo en `[]`. |
 
 ### Reglas que no se pueden romper
 
@@ -79,7 +81,7 @@ Para la galería del proyecto:
 
 ## 4. El reel y la sección de fotografía
 
-- **Reel:** está al principio del archivo, en `"reel": ""`. Pega ahí el link de YouTube y aparece en la parte de arriba de la página.
+- **Reel:** está al principio del archivo, en `"reel": ""`. Pega ahí el link de YouTube y aparece en la página de inicio, reproduciéndose solo y sin sonido.
 - **Fotografía:** al final del archivo está la lista `"fotos"`. Cada foto lleva `imagen`, `alt` y `pie` (el texto chiquito que va debajo).
 
 ## 5. Guardar
