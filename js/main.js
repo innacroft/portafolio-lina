@@ -76,7 +76,7 @@
     return m ? m[1] : '';
   }
 
-  // enBucle: reproduce solo, sin sonido, en bucle y sin controles (salvo con movimiento reducido)
+  // enBucle: reproduce solo, sin sonido y en bucle, con controles para activar el audio (salvo con movimiento reducido)
 function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
   var id = idYoutube(youtube);
   if (!id) {
@@ -90,7 +90,6 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
     params.set('autoplay', '1');
     params.set('mute', '1');
     params.set('loop', '1');
-    params.set('controls', '0');
     params.set('playsinline', '1');
     params.set('playlist', id);
   }
