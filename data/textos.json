@@ -29,7 +29,8 @@
     },
     "portada": {
       "oficio": "Creadora audiovisual multidisciplinar, con una mirada sensible, inquieta y contemporánea.",
-      "fotoAlt": "Lina Rodríguez sonriendo en set, con audífonos de sonido directo"
+      "fotoAlt": "Lina Rodríguez sonriendo en set, con audífonos de sonido directo",
+      "conocer": "Conocer más →"
     },
     "reel": {
       "titulo": "Reel",
@@ -131,7 +132,8 @@
     },
     "portada": {
       "oficio": "A multidisciplinary audiovisual creator with a sensitive, restless and contemporary eye.",
-      "fotoAlt": "Lina Rodríguez smiling on set, wearing location sound headphones"
+      "fotoAlt": "Lina Rodríguez smiling on set, wearing location sound headphones",
+      "conocer": "Learn more →"
     },
     "reel": {
       "titulo": "Reel",
