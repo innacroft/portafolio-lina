@@ -229,6 +229,24 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
     return v;
   }
 
+  // Reel: loop mudo servido desde el repo (la música del reel completo está bloqueada para incrustar)
+  // y un botón al reel completo en YouTube. Con movimiento reducido no arranca solo.
+  function reelEnBucle(base, youtube) {
+    var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var video = el('video', {
+      class: 'pantalla__video', poster: base + '-poster.jpg', muted: true, loop: true, playsinline: true,
+      autoplay: !quieto, controls: quieto, preload: quieto ? 'none' : 'auto', 'aria-label': t('reel.loopEtiqueta')
+    },
+      el('source', { src: base + '.webm', type: 'video/webm' }),
+      el('source', { src: base + '.mp4', type: 'video/mp4' }));
+    video.muted = true; // el atributo solo no basta para que Safari permita el autoplay
+    var id = idYoutube(youtube);
+    return [
+      el('div', { class: 'pantalla' }, video),
+      id ? el('a', { class: 'boton', href: 'https://www.youtube.com/watch?v=' + id, target: '_blank', rel: 'noopener', text: t('reel.completo') }) : null
+    ];
+  }
+
   function mostrarAviso(mensaje) {
     var aviso = $('[data-aviso]');
     if (!aviso) return;
@@ -268,7 +286,12 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
 
     // Reel en bucle
     var reel = $('[data-reel]');
-    if (reel) reel.replaceChildren(pantalla(estado.datos.reel, t('reel.titulo'), t('reel.pendiente'), t('reel.etiqueta'), true));
+    if (reel) {
+      var contenido = estado.datos.reelLoop
+        ? reelEnBucle(estado.datos.reelLoop, estado.datos.reel)
+        : [pantalla(estado.datos.reel, t('reel.titulo'), t('reel.pendiente'), t('reel.etiqueta'), true)];
+      reel.replaceChildren.apply(reel, contenido.filter(Boolean));
+    }
 
     // Proyectos
     var tarjetas = $('[data-tarjetas]');

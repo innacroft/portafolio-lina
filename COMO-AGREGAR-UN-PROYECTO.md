@@ -81,7 +81,9 @@ Para la galería del proyecto:
 
 ## 4. El reel y la sección de fotografía
 
-- **Reel:** está al principio del archivo, en `"reel": ""`. Pega ahí el link de YouTube y aparece en la página de inicio, reproduciéndose solo y sin sonido.
+- **Reel:** está al principio del archivo, en `"reel"`. Ahí va el link de YouTube del reel completo; la página muestra un botón para verlo allá con sonido.
+- **Loop del reel:** `"reelLoop": "img/reel/reel-loop"` es el fragmento mudo que se repite en la página. Son tres archivos con ese nombre: `reel-loop.webm`, `reel-loop.mp4` y `reel-loop-poster.jpg`. Sin audio, de 10 a 15 segundos y de menos de 3 MB. Si borras `reelLoop`, la página vuelve a incrustar el video de YouTube (solo funciona si su música no tiene derechos de autor).
+
 - **Fotografía:** al final del archivo está la lista `"fotos"`. Cada foto lleva `imagen`, `alt` y `pie` (el texto chiquito que va debajo).
 
 ## 5. Guardar

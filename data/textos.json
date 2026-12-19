@@ -35,6 +35,8 @@
     "reel": {
       "titulo": "Reel",
       "pendiente": "Estoy montando mi reel. Muy pronto, aquí.",
+      "completo": "Ver el reel completo con sonido en YouTube",
+      "loopEtiqueta": "Fragmento sin sonido del reel de Lina Rodríguez: escenas del cortometraje Botones",
       "etiqueta": "Reel · 1–2 min"
     },
     "proyectos": {
@@ -137,6 +139,8 @@
     "reel": {
       "titulo": "Reel",
       "pendiente": "I'm cutting my reel. Coming soon, right here.",
+      "completo": "Watch the full reel with sound on YouTube",
+      "loopEtiqueta": "Silent excerpt from Lina Rodríguez's reel: scenes from the short film Botones",
       "etiqueta": "Reel · 1–2 min"
     },
     "proyectos": {
