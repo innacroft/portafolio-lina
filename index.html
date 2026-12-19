@@ -31,20 +31,19 @@
 <body data-pagina="inicio">
   <a class="saltar" href="#contenido" data-i18n="nav.saltar"></a>
 
-  <!-- La cabecera y el pie se repiten en cada página: si cambias el menú, cámbialo en todos los HTML. -->
+  <!-- La cabecera y el pie se repiten en index.html y proyecto.html: si cambias el menú, cámbialo en los dos. -->
   <header class="cabecera">
     <a class="marca" href="./">
       <span class="marca__nombre">Lina Rodríguez</span>
       <span class="marca__oficio" data-i18n="marca.oficio"></span>
     </a>
-    <a class="cabecera__practica" href="contacto.html" data-i18n="portada.practica"></a>
     <nav class="menu" data-i18n-aria-label="nav.etiqueta">
       <ul>
-        <li><a href="proyectos.html" data-i18n="nav.proyectos"></a></li>
-        <li><a href="fotografia.html" data-i18n="nav.fotografia"></a></li>
-        <li><a href="lado-b.html" data-i18n="nav.ladob"></a></li>
-        <li><a href="sobre-mi.html" data-i18n="nav.sobre"></a></li>
-        <li><a href="contacto.html" data-i18n="nav.contacto"></a></li>
+        <li><a href="#proyectos" data-i18n="nav.proyectos"></a></li>
+        <li><a href="#fotografia" data-i18n="nav.fotografia"></a></li>
+        <li><a href="#lado-b" data-i18n="nav.ladob"></a></li>
+        <li><a href="#sobre-mi" data-i18n="nav.sobre"></a></li>
+        <li><a href="#contacto" data-i18n="nav.contacto"></a></li>
       </ul>
     </nav>
     <button class="idioma" type="button" data-accion="idioma" data-i18n="idioma.boton" data-i18n-aria-label="idioma.etiqueta"></button>
@@ -53,16 +52,99 @@
   <main id="contenido">
     <div class="aviso" data-aviso hidden role="alert"></div>
 
-    <h1 class="oculto">Lina Rodríguez · <span data-i18n="marca.oficio"></span></h1>
+    <section class="portada" aria-labelledby="nombre">
+      <img class="deco deco--estrella" src="img/deco/estrella.svg" alt="" aria-hidden="true">
+      <img class="deco deco--rayas" src="img/deco/rayas.svg" alt="" aria-hidden="true">
+      <img class="deco deco--tira" src="img/deco/tira.svg" alt="" aria-hidden="true">
+      <div class="portada__texto">
+        <h1 id="nombre" class="portada__titulo"><span>Lina</span> <span>Rodríguez</span></h1>
+        <img class="portada__garabato" src="img/deco/garabato.svg" alt="" aria-hidden="true">
+        <p class="portada__oficio" data-i18n="portada.oficio"></p>
+      </div>
+      <figure class="portada__foto">
+        <img src="img/fotos/set-zoom.webp" width="720" height="900" data-i18n-alt="portada.fotoAlt" alt="">
+      </figure>
+    </section>
 
     <section class="reel" aria-labelledby="reel-titulo">
       <h2 id="reel-titulo" class="oculto" data-i18n="reel.titulo"></h2>
       <div data-reel></div>
     </section>
 
-    <section class="seccion seccion--ancha" aria-labelledby="fotogramas-titulo">
-      <h2 id="fotogramas-titulo" class="oculto" data-i18n="proyectos.titulo"></h2>
-      <ul class="fotogramas" data-fotogramas></ul>
+    <section id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="seccion seccion--ancha franja">
+        <img class="franja__fondo" src="img/fotos/set-luz-roja.webp" width="800" height="533" alt="" loading="lazy">
+        <header class="seccion__cabecera">
+          <p class="folio">/01</p>
+          <h2 id="proyectos-titulo" data-i18n="proyectos.titulo"></h2>
+        </header>
+      </div>
+      <div class="seccion banda">
+        <ul class="tarjetas" data-tarjetas></ul>
+      </div>
+    </section>
+
+    <section id="fotografia" class="seccion seccion--ancha" aria-labelledby="foto-titulo">
+      <header class="seccion__cabecera">
+        <p class="folio">/02</p>
+        <h2 id="foto-titulo" data-i18n="fotografia.titulo"></h2>
+        <p class="seccion__intro" data-i18n="fotografia.intro"></p>
+      </header>
+      <div class="visor" data-visor></div>
+      <ul class="tira tira--miniaturas" data-fotos data-i18n-aria-label="fotografia.etiquetaTira"></ul>
+    </section>
+
+    <section id="lado-b" class="lado-b banda banda--lila" aria-labelledby="ladob-titulo">
+      <span class="lado-b__letra" aria-hidden="true">B</span>
+      <h2 id="ladob-titulo" data-i18n="ladob.titulo"></h2>
+      <p class="lado-b__subtitulo" data-i18n="ladob.subtitulo"></p>
+      <div data-lado-b></div>
+    </section>
+
+    <section id="sobre-mi" class="sobre" aria-labelledby="sobre-titulo">
+      <!-- Primera parte: el texto va encima de la foto, con una capa oscura para que se lea -->
+      <div class="seccion seccion--ancha sobre__cuerpo">
+        <img class="sobre__fondo" src="img/fotos/set-cables.webp" width="1000" height="666" loading="lazy" data-i18n-alt="sobre.retratoAlt" alt="">
+        <img class="deco deco--estrella-sobre" src="img/deco/estrella.svg" alt="" aria-hidden="true">
+        <header class="seccion__cabecera">
+          <p class="folio">/04</p>
+          <h2 id="sobre-titulo" data-i18n="sobre.titulo"></h2>
+        </header>
+        <div class="sobre__texto" data-lista="sobre.parrafos"></div>
+      </div>
+      <div class="seccion seccion--ancha">
+      <div class="indice">
+        <div>
+          <h3 data-i18n="sobre.areasTitulo"></h3>
+          <ol data-lista="sobre.areas"></ol>
+        </div>
+        <div>
+          <h3 data-i18n="sobre.herramientasTitulo"></h3>
+          <dl data-herramientas></dl>
+        </div>
+        <div>
+          <h3 data-i18n="sobre.experienciaTitulo"></h3>
+          <dl data-experiencia></dl>
+        </div>
+        <div>
+          <h3 data-i18n="sobre.idiomasTitulo"></h3>
+          <ul data-lista="sobre.idiomas"></ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion contacto banda" aria-labelledby="contacto-titulo">
+      <img class="deco deco--garabato-contacto" src="img/deco/garabato.svg" alt="" aria-hidden="true">
+      <div>
+        <p class="folio">/05</p>
+        <h2 id="contacto-titulo" class="contacto__titulo" data-i18n="contacto.titulo"></h2>
+      </div>
+      <div class="contacto__texto">
+        <h3 data-i18n="contacto.pregunta"></h3>
+        <p data-i18n="contacto.texto"></p>
+      </div>
+      <dl class="contacto__datos" data-contacto></dl>
     </section>
   </main>
 

@@ -55,7 +55,7 @@ Para agregar uno nuevo:
 | `loop` | Opcional. Un video corto en silencio (3 a 5 s, `.webm`, menos de 1 MB) que se reproduce al pasar el mouse por la tarjeta. Vacío si no hay. |
 | `alt` | Una frase que describa la foto, para personas que no pueden verla. |
 | `enlace` | Un link externo opcional, como Instagram. Vacío si no hay. |
-| `galeria` | Fotos extra para la página del proyecto (ver abajo). También salen como fotogramas en el inicio. Si no hay, déjalo en `[]`. |
+| `galeria` | Fotos extra para la página del proyecto (ver abajo). Si no hay, déjalo en `[]`. |
 
 ### Reglas que no se pueden romper
 

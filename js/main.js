@@ -77,25 +77,35 @@
   }
 
   // enBucle: reproduce solo, sin sonido, en bucle y sin controles (salvo con movimiento reducido)
-  function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
-    var id = idYoutube(youtube);
-    if (!id) {
-      return el('div', { class: 'pantalla pantalla--pendiente' },
-        etiqueta ? el('span', { class: 'pantalla__etiqueta', text: etiqueta }) : null,
-        el('p', { class: 'subtitulo', text: textoPendiente }));
-    }
-    return el('div', { class: 'pantalla' },
-      el('iframe', {
-        src: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0' +
-          (enBucle && !matchMedia('(prefers-reduced-motion: reduce)').matches
-            ? '&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&playlist=' + id : ''),
-        title: titulo,
-        loading: 'lazy',
-        allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
-        referrerpolicy: 'strict-origin-when-cross-origin',
-        allowfullscreen: true
-      }));
+function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
+  var id = idYoutube(youtube);
+  if (!id) {
+    return el('div', { class: 'pantalla pantalla--pendiente' },
+      etiqueta ? el('span', { class: 'pantalla__etiqueta', text: etiqueta }) : null,
+      el('p', { class: 'subtitulo', text: textoPendiente }));
   }
+
+  var params = new URLSearchParams({ rel: '0' });
+  if (enBucle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    params.set('autoplay', '1');
+    params.set('mute', '1');
+    params.set('loop', '1');
+    params.set('controls', '0');
+    params.set('playsinline', '1');
+    params.set('playlist', id);
+  }
+
+  return el('div', { class: 'pantalla' },
+    el('iframe', {
+      src: 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?' + params.toString(),
+      title: titulo,
+      loading: 'lazy',
+      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+      referrerpolicy: 'strict-origin-when-cross-origin',
+      allowfullscreen: true
+    }));
+}
+
 
   function imagen(src, alt, clase) {
     return el('img', { src: src, alt: alt || '', loading: 'lazy', decoding: 'async', class: clase });
@@ -257,22 +267,9 @@
     var orden = audiovisuales.filter(function (p) { return p.destacado; })
       .concat(audiovisuales.filter(function (p) { return !p.destacado; }));
 
-    // Inicio: reel en bucle y fotogramas que llevan a cada proyecto
+    // Reel en bucle
     var reel = $('[data-reel]');
     if (reel) reel.replaceChildren(pantalla(estado.datos.reel, t('reel.titulo'), t('reel.pendiente'), t('reel.etiqueta'), true));
-
-    var fotogramas = $('[data-fotogramas]');
-    if (fotogramas) {
-      fotogramas.replaceChildren.apply(fotogramas, orden.reduce(function (lista, p) {
-        var imgs = [{ imagen: p.imagen, alt: p.alt }].concat((p.galeria || []).filter(function (g) { return g && g.imagen; }));
-        return lista.concat(imgs.map(function (g) {
-          return el('li', {},
-            el('a', { class: 'fotograma', href: urlProyecto(p) },
-              imagen(g.imagen, loc(g.alt)),
-              el('span', { class: 'fotograma__texto' }, el('strong', { text: p.titulo }), ' ' + loc(p.rol))));
-        }));
-      }, []));
-    }
 
     // Proyectos
     var tarjetas = $('[data-tarjetas]');
@@ -346,10 +343,7 @@
             el('img', { src: 'img/deco/instagram.svg', alt: '', width: '24', height: '24' }), '@' + t('contacto.instagram')))));
     }
 
-    // Título de la pestaña: "Sección · Lina Rodríguez"; el inicio usa el título general
-    var pagina = document.body.dataset.pagina;
-    var seccion = { proyectos: 'nav.proyectos', fotografia: 'nav.fotografia', 'lado-b': 'nav.ladob', 'sobre-mi': 'nav.sobre', contacto: 'nav.contacto' }[pagina];
-    document.title = seccion ? t(seccion) + ' · Lina Rodríguez' : t('meta.titulo');
+    document.title = t('meta.titulo');
   }
 
   // ---------- página de proyecto ----------
@@ -360,7 +354,7 @@
     var id = new URLSearchParams(location.search).get('id');
     var indice = -1;
     proyectos.forEach(function (p, i) { if (p.id === id) indice = i; });
-    var volver = el('a', { class: 'volver', href: 'proyectos.html', text: '← ' + t('proyectos.volver') });
+    var volver = el('a', { class: 'volver', href: 'index.html#proyectos', text: '← ' + t('proyectos.volver') });
 
     if (indice < 0) {
       document.title = t('meta.titulo');

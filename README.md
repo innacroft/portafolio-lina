@@ -7,13 +7,9 @@ Portafolio de Lina Vanessa Rodríguez Ovalle, creadora audiovisual. Es un sitio 
 ## Estructura
 
 ```
-index.html                Inicio: reel y fotogramas de los proyectos
-proyectos.html            Todos los proyectos en cuadrícula
+index.html                Todo el sitio en una página: nombre, reel, Proyectos, Fotografía,
+                          Lado B, Sobre mí y Contacto (el menú baja a cada sección)
 proyecto.html             Página de cada proyecto: proyecto.html?id=<id>
-fotografia.html           Visor de fotos con miniaturas
-lado-b.html               Vanelly Row, el proyecto personal
-sobre-mi.html             Presentación, áreas, herramientas e idiomas
-contacto.html             Correo e Instagram
 data/proyectos.json       Proyectos, reel y fotos (es/en). Es lo que Lina edita.
 data/textos.json          Textos de la interfaz y "sobre mí" (es/en)
 css/styles.css            Diseño
@@ -26,7 +22,7 @@ img/og-cover.jpg          Vista previa para WhatsApp y LinkedIn (1200×630)
 - El idioma se elige con el botón ES/EN y queda guardado en el navegador.
 - También se puede forzar con `?lang=en` en el link.
 - Los textos de las etiquetas Open Graph están en el `<head>` de cada HTML, porque WhatsApp y LinkedIn no ejecutan JS.
-- La cabecera (menú) y el pie están copiados en cada HTML: si cambias el menú, cámbialo en todos.
+- La cabecera (menú) y el pie están copiados en `index.html` y `proyecto.html`: si cambias el menú, cámbialo en los dos.
 
 ## Probar en local
 

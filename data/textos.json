@@ -21,7 +21,7 @@
       "contacto": "Contacto"
     },
     "idioma": {
-      "boton": "EN",
+      "boton": "EN 🇬🇧",
       "etiqueta": "Ver la página en inglés"
     },
     "marca": {
@@ -29,8 +29,7 @@
     },
     "portada": {
       "oficio": "Creadora audiovisual multidisciplinar, con una mirada sensible, inquieta y contemporánea.",
-      "practica": "Busco práctica profesional a partir de 2027",
-      "fotoAlt": "Autorretrato de Lina Rodríguez (foto pendiente)"
+      "fotoAlt": "Lina Rodríguez en set con audífonos, mostrando a la cámara una grabadora Zoom y apoyada en la pértiga del micrófono"
     },
     "reel": {
       "titulo": "Reel",
@@ -61,7 +60,7 @@
     },
     "sobre": {
       "titulo": "Sobre mí",
-      "retratoAlt": "Lina Rodríguez en set, grabando sonido (foto pendiente)",
+      "retratoAlt": "Lina Rodríguez en set, con audífonos al cuello, enrollando el cable del micrófono",
       "parrafos": [
         "Soy Lina Rodríguez. Estudio Cine y Televisión en la Universidad Jorge Tadeo Lozano, en Bogotá, y estoy en séptimo semestre.",
         "Me apasiona explorar las posibilidades de la imagen y el sonido para construir narrativas con identidad, sensibilidad y personalidad. Me interesa cómo el arte y el color crean contrastes en los personajes, y me gusta moverme entre el cine de autor y el lenguaje del videoclip: color, luz, movimiento, montaje y música.",
@@ -124,7 +123,7 @@
       "contacto": "Contact"
     },
     "idioma": {
-      "boton": "ES",
+      "boton": "ES 🇪🇸",
       "etiqueta": "View the page in Spanish"
     },
     "marca": {
@@ -132,8 +131,7 @@
     },
     "portada": {
       "oficio": "A multidisciplinary audiovisual creator with a sensitive, restless and contemporary eye.",
-      "practica": "Looking for a professional internship from 2027",
-      "fotoAlt": "Self-portrait of Lina Rodríguez (photo coming soon)"
+      "fotoAlt": "Lina Rodríguez on set wearing headphones, showing a Zoom recorder to the camera and leaning on the boom pole"
     },
     "reel": {
       "titulo": "Reel",
@@ -164,7 +162,7 @@
     },
     "sobre": {
       "titulo": "About me",
-      "retratoAlt": "Lina Rodríguez on set, recording sound (photo coming soon)",
+      "retratoAlt": "Lina Rodríguez on set, headphones around her neck, coiling the microphone cable",
       "parrafos": [
         "I'm Lina Rodríguez. I study Film and Television at Universidad Jorge Tadeo Lozano in Bogotá, and I'm in my seventh semester.",
         "I love exploring what image and sound can do to build stories with identity, sensitivity and personality. I'm interested in how art and color create contrasts in characters, and I like moving between auteur cinema and the language of music videos: color, light, movement, editing and music.",
