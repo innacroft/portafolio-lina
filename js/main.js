@@ -76,6 +76,12 @@
     return m ? m[1] : '';
   }
 
+  // Mientras la foto sea un placeholder, la tarjeta usa la miniatura del primer video de YouTube.
+  function portada(p) {
+    var id = idYoutube([].concat(p.youtube || [])[0]);
+    return id && /placeholders\//.test(p.imagen || '') ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : p.imagen;
+  }
+
   // enBucle: reproduce solo, sin sonido y en bucle, con controles para activar el audio (salvo con movimiento reducido)
 function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
   var id = idYoutube(youtube);
@@ -160,58 +166,69 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
     });
   }
 
-  // Visor de fotografía: la foto elegida en grande y las miniaturas debajo, en carrusel.
-  function visor(fotos) {
-    var caja = $('[data-visor]');
+  // Fotografía: tira de película como la galería de cada proyecto, con el pie debajo de cada foto
+  function tiraFotos(fotos) {
     var tira = $('[data-fotos]');
-    if (!fotos.length) { caja.closest('section').hidden = true; return; }
-    estado.foto = Math.min(estado.foto || 0, fotos.length - 1);
-
-    var foto = el('img', { class: 'visor__foto', decoding: 'async' });
-    var pie = el('span');
-    var cuenta = el('span', { class: 'visor__cuenta', 'aria-live': 'polite' });
-    var marco = el('figure', { class: 'visor__marco pelicula' }, foto,
-      el('button', { type: 'button', class: 'carrusel__flecha carrusel__flecha--antes', 'aria-label': t('carrusel.anterior') }, '←'),
-      el('button', { type: 'button', class: 'carrusel__flecha carrusel__flecha--despues', 'aria-label': t('carrusel.siguiente') }, '→'));
-    caja.replaceChildren(marco, el('p', { class: 'visor__pie' }, pie, cuenta));
-
-    var botones = fotos.map(function (f, i) {
-      var b = el('button', { type: 'button', class: 'tira__boton', 'aria-label': loc(f.alt) || String(i + 1) },
-        imagen(f.imagen, ''));
-      b.onclick = function () { mostrar(i); };
-      return b;
-    });
-    tira.replaceChildren.apply(tira, botones.map(function (b) { return el('li', { class: 'tira__cuadro' }, b); }));
+    if (!fotos.length) { tira.closest('section').hidden = true; return; }
+    tira.replaceChildren.apply(tira, fotos.map(function (f, i) { return cuadro(fotos, i); }));
     carrusel(tira);
+  }
+
+  // Foto de una tira: al hacer clic se ve en grande y se puede pasar a las demás de la misma tira
+  function cuadro(lista, i) {
+    var f = lista[i];
+    var boton = el('button', { type: 'button', class: 'tira__ampliar', 'aria-label': t('fotografia.ampliar') + ': ' + (loc(f.alt) || loc(f.pie)) },
+      imagen(f.imagen, loc(f.alt)));
+    boton.onclick = function () { ampliar(lista, i); };
+    return el('li', { class: 'tira__cuadro' },
+      el('figure', {}, boton, loc(f.pie) ? el('figcaption', { text: loc(f.pie) }) : null));
+  }
+
+  function ampliar(lista, inicio) {
+    var lupa = $('.lupa') || document.body.appendChild(el('dialog', { class: 'lupa' }));
+    var actual = inicio;
+    var foto = el('img', { decoding: 'async' });
+    var pie = el('figcaption');
+    var flecha = function (dir, clase, texto, etiqueta) {
+      var b = el('button', { type: 'button', class: 'carrusel__flecha ' + clase, 'aria-label': t(etiqueta) }, texto);
+      b.onclick = function () { mostrar(actual + dir); };
+      return b;
+    };
+    var cerrar = el('button', { type: 'button', class: 'lupa__cerrar', 'aria-label': t('fotografia.cerrar') }, '×');
+    cerrar.onclick = function () { lupa.close(); };
 
     function mostrar(i) {
-      estado.foto = (i + fotos.length) % fotos.length;
-      var f = fotos[estado.foto];
+      actual = (i + lista.length) % lista.length;
+      var f = lista[actual];
+      var proyecto = f.proyecto && (estado.datos.proyectos || []).filter(function (x) { return x.id === f.proyecto; })[0];
       foto.src = f.imagen;
       foto.alt = loc(f.alt);
-      pie.textContent = loc(f.pie);
-      cuenta.textContent = (estado.foto + 1) + ' / ' + fotos.length;
-      botones.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === estado.foto)); });
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && foto.animate) {
-        foto.animate([{ opacity: 0.2 }, { opacity: 1 }], 350);
-      }
-      // Mantiene la miniatura elegida a la vista en el carrusel
-      var li = tira.children[estado.foto];
-      var x = li.offsetLeft - tira.children[0].offsetLeft;
-      if (x < tira.scrollLeft || x + li.offsetWidth > tira.scrollLeft + tira.clientWidth) tira.scrollTo({ left: x });
+      pie.replaceChildren(
+        el('span', {}, loc(f.pie) || '', el('span', { class: 'lupa__cuenta', 'aria-live': 'polite', text: (actual + 1) + ' / ' + lista.length })),
+        proyecto ? el('a', { class: 'boton', href: urlProyecto(proyecto), text: t('fotografia.verProyecto') + ' →' }) : '');
     }
 
-    $('.carrusel__flecha--antes', marco).onclick = function () { mostrar(estado.foto - 1); };
-    $('.carrusel__flecha--despues', marco).onclick = function () { mostrar(estado.foto + 1); };
-    // Deslizar con el dedo sobre la foto grande
-    var inicioX = null;
-    marco.addEventListener('touchstart', function (e) { inicioX = e.touches[0].clientX; }, { passive: true });
-    marco.addEventListener('touchend', function (e) {
-      var dx = e.changedTouches[0].clientX - inicioX;
-      if (inicioX !== null && Math.abs(dx) > 40) mostrar(estado.foto + (dx < 0 ? 1 : -1));
-      inicioX = null;
-    });
-    mostrar(estado.foto);
+    lupa.onclick = function (e) { if (e.target === lupa) lupa.close(); }; // clic fuera de la foto
+    lupa.onkeydown = function (e) {
+      if (e.key === 'ArrowLeft') mostrar(actual - 1);
+      if (e.key === 'ArrowRight') mostrar(actual + 1);
+    };
+    // Deslizar con el dedo
+    var x0 = null;
+    lupa.ontouchstart = function (e) { x0 = e.touches[0].clientX; };
+    lupa.ontouchend = function (e) {
+      var dx = e.changedTouches[0].clientX - x0;
+      if (x0 !== null && Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    };
+
+    var varias = lista.length > 1;
+    lupa.replaceChildren(cerrar,
+      el('figure', {}, foto, pie),
+      varias ? flecha(-1, 'carrusel__flecha--antes', '←', 'carrusel.anterior') : '',
+      varias ? flecha(1, 'carrusel__flecha--despues', '→', 'carrusel.siguiente') : '');
+    mostrar(inicio);
+    lupa.showModal();
   }
 
   // Tipo de obra según el formato, para el color de la cinta.
@@ -229,6 +246,16 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
     return v;
   }
 
+  // Lado B: el loop mudo se reproduce solo (con movimiento reducido queda la foto) y lleva a Instagram
+  function ladoBMedia(p) {
+    var media = imagen(portada(p), loc(p.alt));
+    if (p.loop && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      media = el('video', { src: p.loop, poster: portada(p), autoplay: true, loop: true, playsinline: true, 'aria-label': loc(p.alt) });
+      media.muted = true; // el atributo solo no basta para que Safari permita el autoplay
+    }
+    return p.enlace ? el('a', { href: p.enlace, target: '_blank', rel: 'noopener', 'aria-label': t('ladob.enlace') }, media) : media;
+  }
+
   // Reel: loop mudo servido desde el repo (la música del reel completo está bloqueada para incrustar)
   // y un botón al reel completo en YouTube. Con movimiento reducido no arranca solo.
   function reelEnBucle(base, youtube) {
@@ -241,10 +268,13 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
       el('source', { src: base + '.mp4', type: 'video/mp4' }));
     video.muted = true; // el atributo solo no basta para que Safari permita el autoplay
     var id = idYoutube(youtube);
-    return [
-      el('div', { class: 'pantalla' }, video),
-      id ? el('a', { class: 'boton', href: 'https://www.youtube.com/watch?v=' + id, target: '_blank', rel: 'noopener', text: t('reel.completo') }) : null
-    ];
+    var url = id && 'https://www.youtube.com/watch?v=' + id;
+    // Con movimiento reducido el video lleva controles, así que el enlace va aparte en un botón
+    if (!url) return [el('div', { class: 'pantalla' }, video)];
+    if (quieto) return [el('div', { class: 'pantalla' }, video),
+      el('a', { class: 'boton', href: url, target: '_blank', rel: 'noopener', text: t('reel.completo') })];
+    // Toda la pantalla es el enlace; el cursor se vuelve una claqueta
+    return [el('a', { class: 'pantalla pantalla--enlace', href: url, target: '_blank', rel: 'noopener', 'aria-label': t('reel.completo') }, video)];
   }
 
   function mostrarAviso(mensaje) {
@@ -299,7 +329,7 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
       tarjetas.replaceChildren.apply(tarjetas, orden.map(function (p) {
         var enlace = el('a', { href: urlProyecto(p) },
           el('figure', { class: 'tarjeta__imagen' },
-            imagen(p.imagen, loc(p.alt)),
+            imagen(portada(p), loc(p.alt)),
             loopCorto(p.loop),
             loc(p.logro) ? el('span', { class: 'sello', text: loc(p.logro) }) : null),
           el('span', { class: 'tarjeta__cinta', text: loc(p.formato) }),
@@ -316,7 +346,7 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
     }
 
     // Fotografía
-    if ($('[data-visor]')) visor(estado.datos.fotos || []);
+    if ($('[data-fotos]')) tiraFotos(estado.datos.fotos || []);
 
     // Sobre mí: herramientas
     var dl = $('[data-herramientas]');
@@ -344,7 +374,7 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
     var personal = proyectos.filter(function (p) { return p.tipo === 'personal'; })[0];
     if (ladoB && personal) {
       ladoB.replaceChildren(el('div', { class: 'lado-b__cuerpo' },
-        el('figure', { class: 'lado-b__imagen rasgado' }, imagen(personal.imagen, loc(personal.alt))),
+        el('figure', { class: 'lado-b__imagen rasgado' }, ladoBMedia(personal)),
         el('div', { class: 'lado-b__texto' },
           el('p', { class: 'etiqueta', text: t('ladob.etiqueta') + ' · ' + loc(personal.fechas) }),
           el('h2', { text: personal.titulo }),
@@ -387,6 +417,8 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
     var p = proyectos[indice];
     var siguiente = proyectos[(indice + 1) % proyectos.length];
     var galeria = (p.galeria || []).filter(function (g) { return g && g.imagen; });
+    // "youtube" puede ser un link o una lista de links
+    var videos = [].concat(p.youtube || []).filter(Boolean);
     document.title = t('meta.tituloProyecto').replace('{proyecto}', p.titulo);
 
     ficha.replaceChildren(
@@ -395,8 +427,8 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
         el('p', { class: 'folio', text: numero(indice) }),
         el('h1', { class: 'ficha__titulo', text: p.titulo }),
         loc(p.logro) ? el('p', { class: 'sello', text: loc(p.logro) }) : null),
-      p.youtube
-        ? pantalla(p.youtube, p.titulo, t('proyectos.videoPendiente'))
+      videos.length
+        ? el('div', {}, videos.map(function (v) { return pantalla(v, p.titulo, t('proyectos.videoPendiente')); }))
         : el('figure', { class: 'ficha__imagen pelicula' }, imagen(p.imagen, loc(p.alt))),
       el('div', { class: 'ficha__cuerpo' },
         el('dl', { class: 'ficha__datos' },
@@ -409,8 +441,8 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
       galeria.length
         ? el('section', { class: 'ficha__galeria', 'aria-label': t('proyectos.galeria') },
             el('ul', { class: 'tira', tabindex: '0', 'aria-label': t('proyectos.galeria') },
-              galeria.map(function (g) {
-                return el('li', { class: 'tira__cuadro' }, el('figure', {}, imagen(g.imagen, loc(g.alt))));
+              galeria.map(function (g, i) {
+                return cuadro(galeria, i);
               })))
         : '', // replaceChildren pinta null como texto
       siguiente && siguiente !== p

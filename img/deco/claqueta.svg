@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- Claqueta abierta: cursor sobre el reel -->
+  <defs>
+    <pattern id="rayas" width="10" height="7" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+      <rect width="5" height="7" fill="#141014"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(-18 5 20)">
+    <rect x="5" y="13" width="38" height="7" fill="#FFF4BF" stroke="#141014" stroke-width="2"/>
+    <rect x="5" y="13" width="38" height="7" fill="url(#rayas)"/>
+  </g>
+  <rect x="5" y="21" width="38" height="7" fill="#FFF4BF" stroke="#141014" stroke-width="2"/>
+  <rect x="5" y="21" width="38" height="7" fill="url(#rayas)"/>
+  <rect x="5" y="28" width="38" height="16" fill="#FFF4BF" stroke="#141014" stroke-width="2"/>
+  <path d="M20 31 L20 41 L29 36 Z" fill="#8C56D4"/>
+  <circle cx="6" cy="21" r="2" fill="#141014"/>
+</svg>

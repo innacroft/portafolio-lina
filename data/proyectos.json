@@ -14,11 +14,11 @@
         "es": "Un documental que hice de principio a fin durante cuatro meses: lo dirigí, lo produje, lo edité y lo monté. [Sinopsis pendiente: una o dos frases sobre de qué trata.]",
         "en": "A documentary I made from start to finish over four months: I directed, produced and edited it. [Synopsis pending: one or two lines about what it's about.]"
       },
-      "logro": { "es": "Seleccionado por el Comité de Muestras de la Tadeo", "en": "Selected by the Tadeo Screenings Committee" },
+      "logro": { "es": "Seleccionado por el Comité de Muestras de la Universidad Jorge Tadeo Lozano", "en": "Selected by the Universidad Jorge Tadeo Lozano Screenings Committee" },
       "youtube": "https://www.youtube.com/watch?v=OfW6lUWb0PU",
-      "imagen": "img/placeholders/volvernos-raiz.svg",
-      "loop": "",
-      "alt": { "es": "Imagen pendiente de Volvernos Raíz", "en": "Volvernos Raíz image coming soon" },
+      "imagen": "img/proyectos/volvernos-raiz.webp",
+      "loop": "img/proyectos/volvernos-raiz.webm",
+      "alt": { "es": "Afiche de Volvernos Raíz: el título sobre un collage con un bus, una estrella y un edificio", "en": "Volvernos Raíz poster: the title over a collage with a bus, a star and a building" },
       "enlace": "",
       "galeria": []
     },
@@ -36,11 +36,38 @@
       },
       "logro": { "es": "", "en": "" },
       "youtube": "",
-      "imagen": "img/placeholders/condenada.svg",
+      "imagen": "img/proyectos/condenada-dsc04127.webp",
       "loop": "",
-      "alt": { "es": "Still pendiente de Condenada", "en": "Condenada still coming soon" },
+      "alt": { "es": "Mujer con velo de puntos mira a cámara en un cuarto de papel tapiz azul", "en": "Woman in a dotted veil looks at the camera in a room with blue wallpaper" },
       "enlace": "",
-      "galeria": []
+      "galeria": [
+        { "imagen": "img/proyectos/condenada-dsc01378.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc01409.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc02847.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc03411.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc03421.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc03426.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc03440.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc03514.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc03551.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc03561.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc03585.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc04211.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc04283.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc04546.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc04672.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc04694.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc04872.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc04906.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc05123.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc05147.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc05164.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc05915.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc06192.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc06195.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc06224.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } },
+        { "imagen": "img/proyectos/condenada-dsc06244.webp", "alt": { "es": "Foto fija de Condenada", "en": "Condenada still" } }
+      ]
     },
     {
       "id": "botones",
@@ -175,44 +202,125 @@
         "en": "Music and singing are part of my creative identity. On Vanelly Row I share covers on Instagram, and singing has given me a sensitivity to sound, rhythm and expression. I bring that to everything I do with image and sound."
       },
       "logro": { "es": "", "en": "" },
-      "youtube": "https://www.youtube.com/watch?v=NJ26tom-GjM",
-      "imagen": "img/placeholders/vanelly-row.svg",
-      "loop": "",
-      "alt": { "es": "Imagen pendiente de Vanelly Row", "en": "Vanelly Row image coming soon" },
+      "youtube": ["https://www.youtube.com/shorts/NJ26tom-GjM", "https://www.youtube.com/watch?v=y3v5O7VlT-s"],
+      "imagen": "img/proyectos/vanelly-row.webp",
+      "loop": "img/proyectos/vanelly-loop.webm",
+      "alt": { "es": "Lina con boina gris y micrófono dorado frente a una cortina morada", "en": "Lina in a grey beret with a gold microphone in front of a purple curtain" },
       "enlace": "https://www.instagram.com/vanelly_row_/",
       "galeria": []
     }
   ],
   "fotos": [
     {
-      "imagen": "img/placeholders/foto-condenada-1.svg",
-      "alt": { "es": "Still pendiente de Condenada", "en": "Condenada still coming soon" },
-      "pie": { "es": "Condenada · still", "en": "Condenada · still" }
+      "imagen": "img/proyectos/condenada-dsc04127.webp",
+      "alt": { "es": "Mujer con velo de puntos y luz azul", "en": "Woman in a dotted veil under blue light" },
+      "pie": { "es": "Condenada · foto fija", "en": "Condenada · stills" },
+      "proyecto": "condenada"
     },
     {
-      "imagen": "img/placeholders/foto-editorial-1.svg",
-      "alt": { "es": "Foto editorial pendiente", "en": "Editorial photo coming soon" },
-      "pie": { "es": "Editorial", "en": "Editorial" }
+      "imagen": "img/proyectos/condenada-dsc03426.webp",
+      "alt": { "es": "Primer plano de un hombre con luz cálida de lado", "en": "Close-up of a man in warm side light" },
+      "pie": { "es": "Condenada · foto fija", "en": "Condenada · stills" },
+      "proyecto": "condenada"
     },
     {
-      "imagen": "img/placeholders/foto-viaje-1.svg",
-      "alt": { "es": "Foto de viaje pendiente", "en": "Travel photo coming soon" },
-      "pie": { "es": "Viaje", "en": "Travel" }
+      "imagen": "img/proyectos/condenada-dsc04694.webp",
+      "alt": { "es": "Mujer sentada en un sofá frente a una ventana azul", "en": "Woman on a sofa in front of a blue window" },
+      "pie": { "es": "Condenada · foto fija", "en": "Condenada · stills" },
+      "proyecto": "condenada"
     },
     {
-      "imagen": "img/placeholders/foto-condenada-2.svg",
-      "alt": { "es": "Behind the scenes pendiente de Condenada", "en": "Condenada behind the scenes coming soon" },
-      "pie": { "es": "Condenada · behind the scenes", "en": "Condenada · behind the scenes" }
+      "imagen": "img/proyectos/condenada-dsc05147.webp",
+      "alt": { "es": "Niña asustada con luz roja detrás", "en": "Frightened girl with red light behind her" },
+      "pie": { "es": "Condenada · foto fija", "en": "Condenada · stills" },
+      "proyecto": "condenada"
     },
     {
-      "imagen": "img/placeholders/foto-editorial-2.svg",
-      "alt": { "es": "Foto editorial pendiente", "en": "Editorial photo coming soon" },
-      "pie": { "es": "Editorial", "en": "Editorial" }
+      "imagen": "img/proyectos/condenada-dsc03585.webp",
+      "alt": { "es": "Niña sentada en una escalera oscura", "en": "Girl sitting on a dark staircase" },
+      "pie": { "es": "Condenada · foto fija", "en": "Condenada · stills" },
+      "proyecto": "condenada"
     },
     {
-      "imagen": "img/placeholders/foto-viaje-2.svg",
-      "alt": { "es": "Foto de viaje pendiente", "en": "Travel photo coming soon" },
-      "pie": { "es": "Viaje", "en": "Travel" }
+      "imagen": "img/proyectos/condenada-dsc06224.webp",
+      "alt": { "es": "Mujer a contraluz mirando hacia una luz fuerte", "en": "Backlit woman looking up at a bright light" },
+      "pie": { "es": "Condenada · foto fija", "en": "Condenada · stills" },
+      "proyecto": "condenada"
+    },
+    {
+      "imagen": "img/fotos/ff95-06.webp",
+      "alt": { "es": "Actriz en blanco y negro mira de lado", "en": "Black and white: an actress looks to the side" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-08.webp",
+      "alt": { "es": "Actriz acostada en el piso riendo", "en": "Actress lying on the floor, laughing" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-10.webp",
+      "alt": { "es": "Silueta de una mano con un objeto frente a la ventana", "en": "Silhouette of a hand holding an object against a window" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-12.webp",
+      "alt": { "es": "Actor sentado en una cama con cortinas azules", "en": "Actor sitting on a bed with blue curtains" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-13.webp",
+      "alt": { "es": "Mesa de noche con un retrato y luz amarilla", "en": "Bedside table with a portrait in yellow light" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-14.webp",
+      "alt": { "es": "Actriz en blanco y negro junto a una puerta", "en": "Black and white: an actress by a door" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-27.webp",
+      "alt": { "es": "Actriz sonriendo con luz de ventana", "en": "Actress smiling in window light" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-30.webp",
+      "alt": { "es": "Gato en primer plano en el set", "en": "Cat in close-up on set" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-17.webp",
+      "alt": { "es": "Equipo de rodaje alrededor de la cámara", "en": "Crew around the camera" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/ff95-25.webp",
+      "alt": { "es": "Gato acostado en un sofá azul", "en": "Cat lying on a blue sofa" },
+      "pie": { "es": "Foto fija · 95", "en": "Stills · 95" }
+    },
+    {
+      "imagen": "img/fotos/retrato-00.webp",
+      "alt": { "es": "Retrato con hilos de colores sobre fondo amarillo", "en": "Portrait with colored threads on a yellow background" },
+      "pie": { "es": "Sesión creativa · retratos", "en": "Creative session · portraits" }
+    },
+    {
+      "imagen": "img/fotos/retrato-01.webp",
+      "alt": { "es": "Retrato con hilos de colores sobre fondo amarillo", "en": "Portrait with colored threads on a yellow background" },
+      "pie": { "es": "Sesión creativa · retratos", "en": "Creative session · portraits" }
+    },
+    {
+      "imagen": "img/fotos/retrato-02.webp",
+      "alt": { "es": "Retrato con hilos de colores sobre fondo amarillo", "en": "Portrait with colored threads on a yellow background" },
+      "pie": { "es": "Sesión creativa · retratos", "en": "Creative session · portraits" }
+    },
+    {
+      "imagen": "img/fotos/retrato-03.webp",
+      "alt": { "es": "Retrato con hilos de colores sobre fondo amarillo", "en": "Portrait with colored threads on a yellow background" },
+      "pie": { "es": "Sesión creativa · retratos", "en": "Creative session · portraits" }
+    },
+    {
+      "imagen": "img/fotos/retrato-04.webp",
+      "alt": { "es": "Retrato con hilos de colores sobre fondo amarillo", "en": "Portrait with colored threads on a yellow background" },
+      "pie": { "es": "Sesión creativa · retratos", "en": "Creative session · portraits" }
     }
   ]
 }

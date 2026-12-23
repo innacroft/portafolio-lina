@@ -36,7 +36,7 @@
       "titulo": "Reel",
       "pendiente": "Estoy montando mi reel. Muy pronto, aquí.",
       "completo": "Ver el reel completo con sonido en YouTube",
-      "loopEtiqueta": "Fragmento sin sonido del reel de Lina Rodríguez: escenas del cortometraje Botones",
+      "loopEtiqueta": "Fragmento sin sonido del reel de Lina Rodríguez con el título de cada proyecto",
       "etiqueta": "Reel · 1–2 min"
     },
     "proyectos": {
@@ -59,7 +59,10 @@
     "fotografia": {
       "titulo": "Fotografía",
       "intro": "Stills de set, fotos editoriales y un viaje que guardo como un diario. Lo que veo cuando no estoy rodando.",
-      "etiquetaTira": "Miniaturas: elige una foto para verla en grande"
+      "etiquetaTira": "Fotos: haz clic en una para verla en grande",
+      "ampliar": "Ver en grande",
+      "cerrar": "Cerrar",
+      "verProyecto": "Ver el proyecto"
     },
     "sobre": {
       "titulo": "Sobre mí",
@@ -140,7 +143,7 @@
       "titulo": "Reel",
       "pendiente": "I'm cutting my reel. Coming soon, right here.",
       "completo": "Watch the full reel with sound on YouTube",
-      "loopEtiqueta": "Silent excerpt from Lina Rodríguez's reel: scenes from the short film Botones",
+      "loopEtiqueta": "Silent excerpt from Lina Rodríguez's reel with the title of each project",
       "etiqueta": "Reel · 1–2 min"
     },
     "proyectos": {
@@ -163,7 +166,10 @@
     "fotografia": {
       "titulo": "Photography",
       "intro": "On-set stills, editorial photos and a trip I keep like a diary. What I see when I'm not shooting.",
-      "etiquetaTira": "Thumbnails: pick a photo to see it large"
+      "etiquetaTira": "Photos: click one to see it large",
+      "ampliar": "View large",
+      "cerrar": "Close",
+      "verProyecto": "See the project"
     },
     "sobre": {
       "titulo": "About me",
