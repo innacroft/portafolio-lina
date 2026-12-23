@@ -50,7 +50,7 @@ Para agregar uno nuevo:
 | `formato`, `fechas`, `rol` | En español (`es`) y en inglés (`en`). |
 | `descripcion` | Uno o dos párrafos. Para separar párrafos escribe `\n\n` en medio. |
 | `logro` | Una selección, un premio o una muestra. Si no hay, déjalo vacío: `""`. |
-| `youtube` | El link completo del video, como lo copias de YouTube. Vacío si todavía no hay. |
+| `youtube` | El link completo del video, como lo copias de YouTube. Vacío si todavía no hay. Si son varios, ponlos en lista: `["link1", "link2"]`. |
 | `imagen` | La ruta de la foto principal (ver paso 3). Mejor un fotograma de la obra en formato de cine (16:9). |
 | `loop` | Opcional. Un video corto en silencio (3 a 5 s, `.webm`, menos de 1 MB) que se reproduce al pasar el mouse por la tarjeta. Vacío si no hay. |
 | `alt` | Una frase que describa la foto, para personas que no pueden verla. |
@@ -84,7 +84,7 @@ Para la galería del proyecto:
 - **Reel:** está al principio del archivo, en `"reel"`. Ahí va el link de YouTube del reel completo; la página muestra un botón para verlo allá con sonido.
 - **Loop del reel:** `"reelLoop": "img/reel/reel-loop"` es el fragmento mudo que se repite en la página. Son tres archivos con ese nombre: `reel-loop.webm`, `reel-loop.mp4` y `reel-loop-poster.jpg`. Sin audio, de 10 a 15 segundos y de menos de 3 MB. Si borras `reelLoop`, la página vuelve a incrustar el video de YouTube (solo funciona si su música no tiene derechos de autor).
 
-- **Fotografía:** al final del archivo está la lista `"fotos"`. Cada foto lleva `imagen`, `alt` y `pie` (el texto chiquito que va debajo).
+- **Fotografía:** al final del archivo está la lista `"fotos"`. Cada foto lleva `imagen`, `alt` y `pie` (el texto chiquito que va debajo). Si la foto es de un proyecto, agrega `"proyecto": "<id>"` (por ejemplo `"condenada"`): al verla en grande sale un botón a sus detalles.
 
 ## 5. Guardar
 

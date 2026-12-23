@@ -42,8 +42,8 @@ Abre <http://localhost:8000>. Revisa en ancho de celular y de escritorio, en los
 
 ## Pendientes
 
-- Links de YouTube de cada proyecto y del reel.
-- Fotos reales: stills, editoriales, viaje, autorretrato y fotos en set.
+- Link de YouTube de Condenada.
+- Fotos reales de las tarjetas que aún usan placeholder o miniatura de YouTube, y fotos de viaje y editoriales si Lina las quiere en Fotografía.
 - Sinopsis de Volvernos Raíz, Condenada, Botones y Cacería (en el JSON están marcadas como `[Sinopsis pendiente]`).
 - Que Lina revise los textos en primera persona.
 - Confirmar si el celular va público. Por ahora no está en el sitio.
