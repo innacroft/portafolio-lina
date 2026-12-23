@@ -15,7 +15,7 @@
         "en": "A documentary I made from start to finish over four months: I directed, produced and edited it. [Synopsis pending: one or two lines about what it's about.]"
       },
       "logro": { "es": "Seleccionado por el Comité de Muestras de la Tadeo", "en": "Selected by the Tadeo Screenings Committee" },
-      "youtube": "",
+      "youtube": "https://www.youtube.com/watch?v=OfW6lUWb0PU",
       "imagen": "img/placeholders/volvernos-raiz.svg",
       "loop": "",
       "alt": { "es": "Imagen pendiente de Volvernos Raíz", "en": "Volvernos Raíz image coming soon" },
@@ -55,7 +55,7 @@
         "en": "I directed this short film over three months at the Tadeo: working with actors, staging and coordinating the crew. [Synopsis pending.]"
       },
       "logro": { "es": "", "en": "" },
-      "youtube": "",
+      "youtube": "https://www.youtube.com/watch?v=V1EWgXjSrLc",
       "imagen": "img/placeholders/botones.svg",
       "loop": "",
       "alt": { "es": "Imagen pendiente de Botones", "en": "Botones image coming soon" },
@@ -75,10 +75,70 @@
         "en": "I recorded location sound and chose the music for this web series, a six-month project at Universidad Manuela Beltrán. [Synopsis pending.]"
       },
       "logro": { "es": "", "en": "" },
-      "youtube": "",
+      "youtube": "https://www.youtube.com/watch?v=Hb6X-eHf7OA",
       "imagen": "img/placeholders/caceria.svg",
       "loop": "",
       "alt": { "es": "Imagen pendiente de Cacería", "en": "Cacería image coming soon" },
+      "enlace": "",
+      "galeria": []
+    },
+    {
+      "id": "detras-del-espejo",
+      "destacado": false,
+      "tipo": "audiovisual",
+      "titulo": "Detrás del espejo",
+      "formato": { "es": "[Formato pendiente]", "en": "[Format pending]" },
+      "fechas": { "es": "[Fecha pendiente]", "en": "[Date pending]" },
+      "rol": { "es": "[Rol pendiente]", "en": "[Role pending]" },
+      "descripcion": {
+        "es": "[Sinopsis pendiente.]",
+        "en": "[Synopsis pending.]"
+      },
+      "logro": { "es": "", "en": "" },
+      "youtube": "https://www.youtube.com/watch?v=moIkdZguVGw",
+      "imagen": "img/placeholders/detras-del-espejo.svg",
+      "loop": "",
+      "alt": { "es": "Imagen pendiente de Detrás del espejo", "en": "Detrás del espejo image coming soon" },
+      "enlace": "",
+      "galeria": []
+    },
+    {
+      "id": "objetos-extranos",
+      "destacado": false,
+      "tipo": "audiovisual",
+      "titulo": "Objetos extraños",
+      "formato": { "es": "Documental", "en": "Documentary" },
+      "fechas": { "es": "[Fecha pendiente]", "en": "[Date pending]" },
+      "rol": { "es": "Montaje", "en": "Editor" },
+      "descripcion": {
+        "es": "Hice el montaje de este documental. [Sinopsis pendiente.]",
+        "en": "I edited this documentary. [Synopsis pending.]"
+      },
+      "logro": { "es": "", "en": "" },
+      "youtube": "https://www.youtube.com/watch?v=CUa8nUIonzY",
+      "imagen": "img/placeholders/objetos-extranos.svg",
+      "loop": "",
+      "alt": { "es": "Imagen pendiente de Objetos extraños", "en": "Objetos extraños image coming soon" },
+      "enlace": "",
+      "galeria": []
+    },
+    {
+      "id": "capas-del-interior",
+      "destacado": false,
+      "tipo": "audiovisual",
+      "titulo": "Capas del interior",
+      "formato": { "es": "Trabajo de clase", "en": "Class project" },
+      "fechas": { "es": "[Fecha pendiente]", "en": "[Date pending]" },
+      "rol": { "es": "Dirección", "en": "Director" },
+      "descripcion": {
+        "es": "Un trabajo de clase que dirigí. [Sinopsis pendiente.]",
+        "en": "A class project I directed. [Synopsis pending.]"
+      },
+      "logro": { "es": "", "en": "" },
+      "youtube": "https://www.youtube.com/watch?v=ujRn-Pjzklo",
+      "imagen": "img/placeholders/capas-del-interior.svg",
+      "loop": "",
+      "alt": { "es": "Imagen pendiente de Capas del interior", "en": "Capas del interior image coming soon" },
       "enlace": "",
       "galeria": []
     },
@@ -115,7 +175,7 @@
         "en": "Music and singing are part of my creative identity. On Vanelly Row I share covers on Instagram, and singing has given me a sensitivity to sound, rhythm and expression. I bring that to everything I do with image and sound."
       },
       "logro": { "es": "", "en": "" },
-      "youtube": "",
+      "youtube": "https://www.youtube.com/watch?v=NJ26tom-GjM",
       "imagen": "img/placeholders/vanelly-row.svg",
       "loop": "",
       "alt": { "es": "Imagen pendiente de Vanelly Row", "en": "Vanelly Row image coming soon" },
