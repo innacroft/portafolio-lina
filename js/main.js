@@ -76,26 +76,175 @@
     return m ? m[1] : '';
   }
 
-  function pantalla(youtube, titulo, textoPendiente, etiqueta) {
-    var id = idYoutube(youtube);
-    if (!id) {
-      return el('div', { class: 'pantalla pantalla--pendiente' },
-        etiqueta ? el('span', { class: 'pantalla__etiqueta', text: etiqueta }) : null,
-        el('p', { class: 'subtitulo', text: textoPendiente }));
-    }
-    return el('div', { class: 'pantalla' },
-      el('iframe', {
-        src: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0',
-        title: titulo,
-        loading: 'lazy',
-        allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
-        referrerpolicy: 'strict-origin-when-cross-origin',
-        allowfullscreen: true
-      }));
+  // enBucle: reproduce solo, sin sonido y en bucle, con controles para activar el audio (salvo con movimiento reducido)
+function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
+  var id = idYoutube(youtube);
+  if (!id) {
+    return el('div', { class: 'pantalla pantalla--pendiente' },
+      etiqueta ? el('span', { class: 'pantalla__etiqueta', text: etiqueta }) : null,
+      el('p', { class: 'subtitulo', text: textoPendiente }));
   }
+
+  var params = new URLSearchParams({ rel: '0' });
+  if (enBucle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    params.set('autoplay', '1');
+    params.set('mute', '1');
+    params.set('loop', '1');
+    params.set('playsinline', '1');
+    params.set('playlist', id);
+  }
+
+  return el('div', { class: 'pantalla' },
+    el('iframe', {
+      src: 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?' + params.toString(),
+      title: titulo,
+      loading: 'lazy',
+      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+      referrerpolicy: 'strict-origin-when-cross-origin',
+      allowfullscreen: true
+    }));
+}
+
 
   function imagen(src, alt, clase) {
     return el('img', { src: src, alt: alt || '', loading: 'lazy', decoding: 'async', class: clase });
+  }
+
+  // Carrusel: flechas a los lados y puntos debajo, sobre una lista que se desliza.
+  // Se puede llamar otra vez al cambiar de idioma: reusa la caja y rehace los puntos.
+  function carrusel(lista) {
+    var caja = lista.parentNode;
+    if (!caja.classList.contains('carrusel')) {
+      caja = el('div', { class: 'carrusel' });
+      lista.replaceWith(caja);
+      caja.append(lista,
+        el('button', { type: 'button', class: 'carrusel__flecha carrusel__flecha--antes', 'data-dir': '-1' }, '←'),
+        el('button', { type: 'button', class: 'carrusel__flecha carrusel__flecha--despues', 'data-dir': '1' }, '→'),
+        el('div', { class: 'carrusel__puntos' }));
+      lista.classList.add('carrusel__pista');
+      caja.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.dir) lista.scrollBy({ left: Number(b.dataset.dir) * paso(lista) });
+        else if (b.dataset.i) lista.scrollTo({ left: lista.children[b.dataset.i].offsetLeft - lista.children[0].offsetLeft });
+      });
+      lista.addEventListener('scroll', function () { actualizarCarrusel(caja, lista); }, { passive: true });
+      window.addEventListener('resize', function () { actualizarCarrusel(caja, lista); });
+    }
+    $('.carrusel__flecha--antes', caja).setAttribute('aria-label', t('carrusel.anterior'));
+    $('.carrusel__flecha--despues', caja).setAttribute('aria-label', t('carrusel.siguiente'));
+    var puntos = $('.carrusel__puntos', caja);
+    puntos.replaceChildren.apply(puntos, Array.prototype.map.call(lista.children, function (_, i) {
+      return el('button', { type: 'button', class: 'carrusel__punto', 'data-i': String(i),
+        'aria-label': t('carrusel.ir').replace('{n}', i + 1) });
+    }));
+    actualizarCarrusel(caja, lista);
+  }
+
+  // Distancia entre una tarjeta y la siguiente (ancho + espacio)
+  function paso(lista) {
+    var h = lista.children;
+    return h.length > 1 ? h[1].offsetLeft - h[0].offsetLeft : lista.clientWidth;
+  }
+
+  function actualizarCarrusel(caja, lista) {
+    var max = lista.scrollWidth - lista.clientWidth;
+    var x = lista.scrollLeft;
+    var n = lista.children.length;
+    var actual = x >= max - 2 ? n - 1 : Math.round(x / paso(lista));
+    caja.classList.toggle('carrusel--quieto', max <= 2);
+    $('.carrusel__flecha--antes', caja).disabled = x <= 2;
+    $('.carrusel__flecha--despues', caja).disabled = x >= max - 2;
+    $$('.carrusel__punto', caja).forEach(function (p, i) {
+      if (i === actual) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+    });
+  }
+
+  // Visor de fotografía: la foto elegida en grande y las miniaturas debajo, en carrusel.
+  function visor(fotos) {
+    var caja = $('[data-visor]');
+    var tira = $('[data-fotos]');
+    if (!fotos.length) { caja.closest('section').hidden = true; return; }
+    estado.foto = Math.min(estado.foto || 0, fotos.length - 1);
+
+    var foto = el('img', { class: 'visor__foto', decoding: 'async' });
+    var pie = el('span');
+    var cuenta = el('span', { class: 'visor__cuenta', 'aria-live': 'polite' });
+    var marco = el('figure', { class: 'visor__marco pelicula' }, foto,
+      el('button', { type: 'button', class: 'carrusel__flecha carrusel__flecha--antes', 'aria-label': t('carrusel.anterior') }, '←'),
+      el('button', { type: 'button', class: 'carrusel__flecha carrusel__flecha--despues', 'aria-label': t('carrusel.siguiente') }, '→'));
+    caja.replaceChildren(marco, el('p', { class: 'visor__pie' }, pie, cuenta));
+
+    var botones = fotos.map(function (f, i) {
+      var b = el('button', { type: 'button', class: 'tira__boton', 'aria-label': loc(f.alt) || String(i + 1) },
+        imagen(f.imagen, ''));
+      b.onclick = function () { mostrar(i); };
+      return b;
+    });
+    tira.replaceChildren.apply(tira, botones.map(function (b) { return el('li', { class: 'tira__cuadro' }, b); }));
+    carrusel(tira);
+
+    function mostrar(i) {
+      estado.foto = (i + fotos.length) % fotos.length;
+      var f = fotos[estado.foto];
+      foto.src = f.imagen;
+      foto.alt = loc(f.alt);
+      pie.textContent = loc(f.pie);
+      cuenta.textContent = (estado.foto + 1) + ' / ' + fotos.length;
+      botones.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === estado.foto)); });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && foto.animate) {
+        foto.animate([{ opacity: 0.2 }, { opacity: 1 }], 350);
+      }
+      // Mantiene la miniatura elegida a la vista en el carrusel
+      var li = tira.children[estado.foto];
+      var x = li.offsetLeft - tira.children[0].offsetLeft;
+      if (x < tira.scrollLeft || x + li.offsetWidth > tira.scrollLeft + tira.clientWidth) tira.scrollTo({ left: x });
+    }
+
+    $('.carrusel__flecha--antes', marco).onclick = function () { mostrar(estado.foto - 1); };
+    $('.carrusel__flecha--despues', marco).onclick = function () { mostrar(estado.foto + 1); };
+    // Deslizar con el dedo sobre la foto grande
+    var inicioX = null;
+    marco.addEventListener('touchstart', function (e) { inicioX = e.touches[0].clientX; }, { passive: true });
+    marco.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - inicioX;
+      if (inicioX !== null && Math.abs(dx) > 40) mostrar(estado.foto + (dx < 0 ? 1 : -1));
+      inicioX = null;
+    });
+    mostrar(estado.foto);
+  }
+
+  // Tipo de obra según el formato, para el color de la cinta.
+  // shortcut: depende de que el formato en español diga "documental", "serie" o "ficción"; si se vuelve confuso, agregar un campo "categoria" al JSON.
+  function tipoObra(p) {
+    var f = String((p.formato && p.formato.es) || p.formato || '').toLowerCase();
+    return /serie/.test(f) ? 'serie' : /ficci/.test(f) ? 'ficcion' : 'documental';
+  }
+
+  // Video corto en silencio que se reproduce al pasar el mouse (no con movimiento reducido)
+  function loopCorto(src) {
+    if (!src || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+    var v = el('video', { class: 'tarjeta__loop', src: src, loop: true, playsinline: true, preload: 'none', 'aria-hidden': 'true' });
+    v.muted = true;
+    return v;
+  }
+
+  // Reel: loop mudo servido desde el repo (la música del reel completo está bloqueada para incrustar)
+  // y un botón al reel completo en YouTube. Con movimiento reducido no arranca solo.
+  function reelEnBucle(base, youtube) {
+    var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var video = el('video', {
+      class: 'pantalla__video', poster: base + '-poster.jpg', muted: true, loop: true, playsinline: true,
+      autoplay: !quieto, controls: quieto, preload: quieto ? 'none' : 'auto', 'aria-label': t('reel.loopEtiqueta')
+    },
+      el('source', { src: base + '.webm', type: 'video/webm' }),
+      el('source', { src: base + '.mp4', type: 'video/mp4' }));
+    video.muted = true; // el atributo solo no basta para que Safari permita el autoplay
+    var id = idYoutube(youtube);
+    return [
+      el('div', { class: 'pantalla' }, video),
+      id ? el('a', { class: 'boton', href: 'https://www.youtube.com/watch?v=' + id, target: '_blank', rel: 'noopener', text: t('reel.completo') }) : null
+    ];
   }
 
   function mostrarAviso(mensaje) {
@@ -118,89 +267,103 @@
       n.replaceChildren.apply(n, (Array.isArray(items) ? items : []).map(function (x) { return el(tag, { text: x }); }));
     });
     $$('[data-anio]').forEach(function (n) { n.textContent = '© ' + new Date().getFullYear(); });
+    $$('[data-pie-contacto]').forEach(function (n) {
+      var correo = t('contacto.correo');
+      n.replaceChildren(el('a', { href: 'mailto:' + correo, text: correo }), ' · ',
+        el('a', { href: t('contacto.instagramUrl'), target: '_blank', rel: 'noopener', text: '@' + t('contacto.instagram') }));
+    });
   }
 
-  // ---------- inicio ----------
+  // ---------- páginas de sección ----------
+  // Cada página trae solo sus contenedores (data-reel, data-tarjetas, ...); se pinta lo que exista.
 
-  function pintarInicio() {
+  function pintarSecciones() {
     var proyectos = estado.datos.proyectos || [];
-    var audiovisuales = proyectos.filter(function (p) { return p.tipo !== 'personal'; });
-    var destacado = audiovisuales.filter(function (p) { return p.destacado; })[0] || audiovisuales[0];
-    var resto = audiovisuales.filter(function (p) { return p !== destacado; });
+    var audiovisuales = proyectos.filter(function (p) { return p.tipo !== 'personal' && p.tipo !== 'experiencia'; });
+    // El destacado va primero
+    var orden = audiovisuales.filter(function (p) { return p.destacado; })
+      .concat(audiovisuales.filter(function (p) { return !p.destacado; }));
 
-    // Reel
+    // Reel en bucle
     var reel = $('[data-reel]');
-    reel.replaceChildren(pantalla(estado.datos.reel, t('reel.titulo'), t('reel.pendiente'), t('reel.etiqueta')));
-
-    // Destacado
-    var cajaDestacado = $('[data-destacado]');
-    if (destacado) {
-      cajaDestacado.replaceChildren(
-        el('a', { class: 'destacado__imagen pelicula', href: urlProyecto(destacado), tabindex: '-1', 'aria-hidden': 'true' },
-          imagen(destacado.imagen, '')),
-        el('div', { class: 'destacado__texto' },
-          el('p', { class: 'etiqueta', text: t('proyectos.destacado') }),
-          el('h3', { class: 'destacado__titulo' }, el('a', { href: urlProyecto(destacado), text: destacado.titulo })),
-          el('p', { class: 'meta', text: loc(destacado.formato) + ' · ' + loc(destacado.fechas) }),
-          el('p', { class: 'rol', text: loc(destacado.rol) }),
-          loc(destacado.logro) ? el('p', { class: 'logro', text: loc(destacado.logro) }) : null,
-          el('a', { class: 'boton', href: urlProyecto(destacado), text: t('proyectos.ver') })));
-    } else {
-      cajaDestacado.hidden = true;
+    if (reel) {
+      var contenido = estado.datos.reelLoop
+        ? reelEnBucle(estado.datos.reelLoop, estado.datos.reel)
+        : [pantalla(estado.datos.reel, t('reel.titulo'), t('reel.pendiente'), t('reel.etiqueta'), true)];
+      reel.replaceChildren.apply(reel, contenido.filter(Boolean));
     }
 
-    // Tarjetas
-    $('[data-tarjetas]').replaceChildren.apply($('[data-tarjetas]'), resto.map(function (p, i) {
-      return el('li', { class: 'tarjeta tarjeta--' + ['morada', 'roja', 'amarilla'][i % 3] },
-        el('a', { href: urlProyecto(p) },
-          el('figure', { class: 'tarjeta__imagen rasgado' },
+    // Proyectos
+    var tarjetas = $('[data-tarjetas]');
+    if (tarjetas) {
+      tarjetas.replaceChildren.apply(tarjetas, orden.map(function (p) {
+        var enlace = el('a', { href: urlProyecto(p) },
+          el('figure', { class: 'tarjeta__imagen' },
             imagen(p.imagen, loc(p.alt)),
-            el('span', { class: 'tarjeta__mancha', 'aria-hidden': 'true' })),
-          el('span', { class: 'tarjeta__folio', 'aria-hidden': 'true', text: numero(i + 1) }),
-          el('h3', { class: 'tarjeta__titulo', text: p.titulo }),
+            loopCorto(p.loop),
+            loc(p.logro) ? el('span', { class: 'sello', text: loc(p.logro) }) : null),
+          el('span', { class: 'tarjeta__cinta', text: loc(p.formato) }),
+          el('h2', { class: 'tarjeta__titulo', text: p.titulo }),
           el('p', { class: 'tarjeta__rol', text: loc(p.rol) }),
-          el('p', { class: 'meta', text: loc(p.formato) + ' · ' + loc(p.fechas) })));
-    }));
+          el('p', { class: 'meta', text: loc(p.fechas) }));
+        var video = $('video', enlace);
+        if (video) {
+          ['mouseenter', 'focus'].forEach(function (ev) { enlace.addEventListener(ev, function () { video.play().catch(function () {}); }); });
+          ['mouseleave', 'blur'].forEach(function (ev) { enlace.addEventListener(ev, function () { video.pause(); video.currentTime = 0; }); });
+        }
+        return el('li', { class: 'tarjeta tarjeta--' + tipoObra(p) + (p.destacado ? ' tarjeta--destacada' : '') }, enlace);
+      }));
+    }
 
     // Fotografía
-    var fotos = estado.datos.fotos || [];
-    $('[data-fotos]').replaceChildren.apply($('[data-fotos]'), fotos.map(function (f) {
-      return el('li', { class: 'tira__cuadro' },
-        el('figure', {},
-          imagen(f.imagen, loc(f.alt)),
-          loc(f.pie) ? el('figcaption', { text: loc(f.pie) }) : null));
-    }));
+    if ($('[data-visor]')) visor(estado.datos.fotos || []);
 
-    // Herramientas
-    var herramientas = t('sobre.herramientas');
+    // Sobre mí: herramientas
     var dl = $('[data-herramientas]');
-    dl.replaceChildren();
-    (Array.isArray(herramientas) ? herramientas : []).forEach(function (h) {
-      dl.append(el('dt', { text: h.grupo }), el('dd', { text: h.items }));
-    });
+    if (dl) {
+      var herramientas = t('sobre.herramientas');
+      dl.replaceChildren();
+      (Array.isArray(herramientas) ? herramientas : []).forEach(function (h) {
+        dl.append(el('dt', { text: h.grupo }), el('dd', { text: h.items }));
+      });
+    }
+
+    // Sobre mí: experiencia (trabajos como DT4 Films)
+    var experiencia = $('[data-experiencia]');
+    if (experiencia) {
+      experiencia.replaceChildren();
+      proyectos.filter(function (p) { return p.tipo === 'experiencia'; }).forEach(function (p) {
+        experiencia.append(
+          el('dt', {}, p.enlace ? el('a', { href: p.enlace, target: '_blank', rel: 'noopener', text: p.titulo }) : p.titulo),
+          el('dd', { text: loc(p.rol) + ' · ' + loc(p.fechas) }));
+      });
+    }
 
     // Lado B
-    var personal = proyectos.filter(function (p) { return p.tipo === 'personal'; })[0];
     var ladoB = $('[data-lado-b]');
-    if (personal) {
+    var personal = proyectos.filter(function (p) { return p.tipo === 'personal'; })[0];
+    if (ladoB && personal) {
       ladoB.replaceChildren(el('div', { class: 'lado-b__cuerpo' },
         el('figure', { class: 'lado-b__imagen rasgado' }, imagen(personal.imagen, loc(personal.alt))),
         el('div', { class: 'lado-b__texto' },
           el('p', { class: 'etiqueta', text: t('ladob.etiqueta') + ' · ' + loc(personal.fechas) }),
-          el('h3', { text: personal.titulo }),
+          el('h2', { text: personal.titulo }),
           parrafos(loc(personal.descripcion)),
           personal.enlace ? el('a', { class: 'boton boton--claro', href: personal.enlace, target: '_blank', rel: 'noopener', text: t('ladob.enlace') }) : null)));
-    } else {
-      $('#lado-b').hidden = true;
     }
 
     // Contacto
     var correo = t('contacto.correo');
-    $('[data-contacto]').replaceChildren(
-      el('div', {}, el('dt', { text: t('contacto.correoEtiqueta') }),
-        el('dd', {}, el('a', { class: 'contacto__correo', href: 'mailto:' + correo, text: correo }))),
-      el('div', {}, el('dt', { text: t('contacto.instagramEtiqueta') }),
-        el('dd', {}, el('a', { href: t('contacto.instagramUrl'), target: '_blank', rel: 'noopener', text: '@' + t('contacto.instagram') }))));
+    var datos = $('[data-contacto]');
+    if (datos) {
+      datos.replaceChildren(
+        el('div', {}, el('dt', { class: 'oculto', text: t('contacto.correoEtiqueta') }),
+          el('dd', {}, el('a', { href: 'mailto:' + correo },
+            el('img', { src: 'img/deco/correo.svg', alt: '', width: '24', height: '24' }), correo))),
+        el('div', {}, el('dt', { class: 'oculto', text: t('contacto.instagramEtiqueta') }),
+          el('dd', {}, el('a', { href: t('contacto.instagramUrl'), target: '_blank', rel: 'noopener' },
+            el('img', { src: 'img/deco/instagram.svg', alt: '', width: '24', height: '24' }), '@' + t('contacto.instagram')))));
+    }
 
     document.title = t('meta.titulo');
   }
@@ -213,7 +376,7 @@
     var id = new URLSearchParams(location.search).get('id');
     var indice = -1;
     proyectos.forEach(function (p, i) { if (p.id === id) indice = i; });
-    var volver = el('a', { class: 'volver', href: './#proyectos', text: '← ' + t('proyectos.volver') });
+    var volver = el('a', { class: 'volver', href: 'index.html#proyectos', text: '← ' + t('proyectos.volver') });
 
     if (indice < 0) {
       document.title = t('meta.titulo');
@@ -231,7 +394,7 @@
       el('header', { class: 'ficha__cabecera' },
         el('p', { class: 'folio', text: numero(indice) }),
         el('h1', { class: 'ficha__titulo', text: p.titulo }),
-        loc(p.logro) ? el('p', { class: 'logro', text: loc(p.logro) }) : null),
+        loc(p.logro) ? el('p', { class: 'sello', text: loc(p.logro) }) : null),
       p.youtube
         ? pantalla(p.youtube, p.titulo, t('proyectos.videoPendiente'))
         : el('figure', { class: 'ficha__imagen pelicula' }, imagen(p.imagen, loc(p.alt))),
@@ -249,12 +412,14 @@
               galeria.map(function (g) {
                 return el('li', { class: 'tira__cuadro' }, el('figure', {}, imagen(g.imagen, loc(g.alt))));
               })))
-        : null,
+        : '', // replaceChildren pinta null como texto
       siguiente && siguiente !== p
         ? el('a', { class: 'siguiente', href: urlProyecto(siguiente) },
             el('span', { class: 'etiqueta', text: t('proyectos.siguiente') }),
             el('span', { class: 'siguiente__titulo', text: siguiente.titulo + ' →' }))
-        : null);
+        : '');
+    var galeriaTira = $('.ficha__galeria .tira');
+    if (galeriaTira) carrusel(galeriaTira);
   }
 
   // ---------- idioma ----------
@@ -294,7 +459,7 @@
   function pintar() {
     aplicarTextos();
     if (document.body.dataset.pagina === 'proyecto') pintarProyecto();
-    else pintarInicio();
+    else pintarSecciones();
   }
 
   function cargar(ruta) {

@@ -1,20 +1,21 @@
 /*
  * Portafolio de Lina Rodríguez
- * Papel crema de revista collage + tiras de película + subtítulos amarillos.
- * Paleta: morado, amarillo y rojo. Sin gris ni naranja.
+ * Noche de cine + bandas de papel rasgado + tiras de película + garabatos a mano.
+ * Paleta (colorhunt fff4bf-ffbefb-dc95ff-8c56d4): crema, rosa, lila y morado.
+ * El rojo es solo para detalles pequeños. Sin gris ni naranja.
  */
 
 :root {
-  --crema: #F3ECDD;
-  --crema-oscura: #E8DCC2;
+  --noche: #1C1620;
+  --crema: #FFF4BF;
   --tinta: #141014;
-  --morado: #5B2A86;
+  --morado: #8C56D4;
   --morado-noche: #24102F;
   --rojo: #C8102E;
-  --amarillo: #F5D03B;
+  --rosa: #FFBEFB;
+  --lila: #DC95FF;
 
   --f-titulo: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
-  --f-estarcido: 'Big Shoulders Stencil Display', 'Anton', 'Impact', sans-serif;
   --f-maquina: 'Special Elite', 'Courier New', monospace;
   --f-texto: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -22,6 +23,14 @@
   --margen: clamp(1rem, 4vw, 3rem);
   --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0 0.08 0 0 0 1.2 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --rasgado: polygon(0 3%, 6% 0, 14% 2%, 23% 0, 31% 3%, 42% 1%, 50% 3%, 61% 0, 70% 2%, 79% 0, 88% 3%, 95% 1%, 100% 3%, 99% 30%, 100% 62%, 99% 97%, 92% 100%, 83% 97%, 74% 100%, 63% 98%, 54% 100%, 45% 97%, 36% 100%, 27% 98%, 18% 100%, 9% 97%, 0 99%, 1% 66%, 0 34%);
+  /* Bordes de papel roto: la orilla clara es la fibra del papel. Generados con una semilla fija. */
+  --borde-crema-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 42' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFDF0' d='M0,42 L0.0,23.4 L8.0,21.5 L16.0,23.4 L24.0,27.3 L32.0,22.5 L40.0,19.3 L48.0,26.3 L56.0,28.9 L64.0,28.5 L72.0,30.1 L80.0,24.1 L88.0,23.0 L96.0,27.2 L104.0,25.8 L112.0,26.1 L120.0,35.4 L128.0,29.8 L136.0,26.7 L144.0,33.0 L152.0,28.4 L160.0,31.8 L168.0,29.2 L176.0,31.4 L184.0,30.5 L192.0,32.6 L200.0,36.0 L208.0,31.5 L216.0,25.5 L224.0,29.8 L232.0,26.4 L240.0,27.0 L248.0,26.5 L256.0,30.8 L264.0,26.9 L272.0,25.3 L280.0,20.8 L288.0,27.4 L296.0,22.8 L304.0,19.3 L312.0,25.2 L320.0,20.1 L328.0,20.3 L336.0,14.9 L344.0,21.7 L352.0,20.5 L360.0,18.1 L368.0,25.3 L376.0,17.8 L384.0,16.9 L392.0,15.4 L400.0,16.9 L408.0,17.4 L416.0,12.1 L424.0,13.4 L432.0,19.6 L440.0,19.1 L448.0,14.3 L456.0,18.2 L464.0,20.5 L472.0,14.7 L480.0,18.3 L488.0,13.5 L496.0,17.8 L504.0,15.7 L512.0,17.5 L520.0,24.4 L528.0,17.5 L536.0,14.8 L544.0,18.4 L552.0,19.3 L560.0,19.6 L568.0,20.3 L576.0,20.1 L584.0,18.5 L592.0,22.2 L600.0,17.8 L608.0,18.7 L616.0,17.7 L624.0,24.0 L632.0,20.4 L640.0,14.0 L648.0,13.6 L656.0,17.0 L664.0,20.5 L672.0,9.5 L680.0,17.3 L688.0,9.7 L696.0,16.3 L704.0,11.6 L712.0,9.7 L720.0,12.1 L728.0,7.3 L736.0,11.2 L744.0,9.3 L752.0,12.4 L760.0,4.4 L768.0,7.0 L776.0,11.0 L784.0,5.8 L792.0,11.4 L800.0,7.0 L808.0,10.2 L816.0,13.1 L824.0,11.0 L832.0,6.4 L840.0,7.2 L848.0,11.1 L856.0,9.5 L864.0,9.4 L872.0,12.8 L880.0,16.0 L888.0,13.6 L896.0,9.7 L904.0,17.8 L912.0,18.2 L920.0,17.0 L928.0,15.6 L936.0,14.9 L944.0,15.9 L952.0,19.3 L960.0,18.9 L968.0,22.5 L976.0,16.0 L984.0,17.2 L992.0,30.8 L1000.0,26.1 L1008.0,18.6 L1016.0,20.0 L1024.0,19.0 L1032.0,21.7 L1040.0,26.6 L1048.0,20.7 L1056.0,19.4 L1064.0,27.7 L1072.0,21.0 L1080.0,22.3 L1088.0,18.7 L1096.0,26.7 L1104.0,18.8 L1112.0,23.1 L1120.0,22.2 L1128.0,23.1 L1136.0,21.8 L1144.0,18.9 L1152.0,19.1 L1160.0,20.4 L1168.0,22.0 L1176.0,19.7 L1184.0,19.0 L1192.0,23.7 L1200.0,18.8 L1200,42 Z'/%3E%3Cpath fill='%23FFF4BF' d='M0,42 L0.0,27.3 L8.0,25.4 L16.0,27.4 L24.0,30.4 L32.0,25.1 L40.0,22.4 L48.0,29.0 L56.0,32.8 L64.0,31.2 L72.0,32.8 L80.0,28.2 L88.0,26.2 L96.0,31.7 L104.0,29.5 L112.0,30.8 L120.0,38.3 L128.0,33.6 L136.0,31.2 L144.0,35.7 L152.0,33.3 L160.0,34.7 L168.0,33.6 L176.0,36.4 L184.0,35.1 L192.0,35.9 L200.0,38.8 L208.0,35.3 L216.0,30.3 L224.0,33.0 L232.0,31.1 L240.0,29.9 L248.0,31.3 L256.0,33.4 L264.0,30.2 L272.0,30.1 L280.0,25.3 L288.0,32.2 L296.0,27.4 L304.0,23.7 L312.0,29.4 L320.0,23.0 L328.0,23.9 L336.0,17.8 L344.0,26.0 L352.0,24.7 L360.0,21.2 L368.0,28.0 L376.0,22.7 L384.0,21.4 L392.0,19.3 L400.0,20.8 L408.0,22.0 L416.0,15.7 L424.0,16.9 L432.0,22.9 L440.0,22.2 L448.0,16.9 L456.0,22.3 L464.0,24.0 L472.0,18.6 L480.0,21.0 L488.0,16.9 L496.0,20.6 L504.0,18.5 L512.0,20.6 L520.0,29.0 L528.0,21.0 L536.0,18.3 L544.0,22.4 L552.0,22.4 L560.0,22.1 L568.0,24.1 L576.0,23.9 L584.0,22.6 L592.0,25.8 L600.0,22.0 L608.0,23.0 L616.0,20.8 L624.0,27.7 L632.0,24.1 L640.0,17.1 L648.0,17.1 L656.0,20.9 L664.0,25.3 L672.0,14.3 L680.0,20.5 L688.0,13.8 L696.0,18.9 L704.0,14.3 L712.0,13.5 L720.0,16.8 L728.0,10.2 L736.0,15.6 L744.0,14.0 L752.0,15.7 L760.0,8.6 L768.0,11.6 L776.0,14.4 L784.0,10.1 L792.0,15.7 L800.0,11.0 L808.0,14.8 L816.0,17.8 L824.0,15.9 L832.0,10.3 L840.0,10.1 L848.0,14.2 L856.0,12.5 L864.0,13.3 L872.0,17.2 L880.0,18.6 L888.0,17.8 L896.0,14.0 L904.0,21.2 L912.0,22.0 L920.0,19.9 L928.0,19.9 L936.0,17.5 L944.0,20.9 L952.0,23.8 L960.0,23.0 L968.0,25.7 L976.0,20.8 L984.0,22.1 L992.0,33.6 L1000.0,30.5 L1008.0,23.2 L1016.0,24.1 L1024.0,23.3 L1032.0,25.3 L1040.0,31.4 L1048.0,25.6 L1056.0,22.9 L1064.0,32.2 L1072.0,24.6 L1080.0,25.2 L1088.0,22.0 L1096.0,29.5 L1104.0,23.6 L1112.0,28.0 L1120.0,25.0 L1128.0,27.1 L1136.0,25.3 L1144.0,21.7 L1152.0,22.3 L1160.0,23.5 L1168.0,26.4 L1176.0,22.2 L1184.0,22.0 L1192.0,27.3 L1200.0,21.4 L1200,42 Z'/%3E%3C/svg%3E");
+  --borde-crema-abajo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 42' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFDF0' d='M0,42 L0.0,12.0 L8.0,19.7 L16.0,19.0 L24.0,19.2 L32.0,19.7 L40.0,19.2 L48.0,22.5 L56.0,25.3 L64.0,21.4 L72.0,25.3 L80.0,21.6 L88.0,27.3 L96.0,24.8 L104.0,20.5 L112.0,21.9 L120.0,30.0 L128.0,22.9 L136.0,28.7 L144.0,29.9 L152.0,28.9 L160.0,30.7 L168.0,23.3 L176.0,28.2 L184.0,26.4 L192.0,29.8 L200.0,28.8 L208.0,29.0 L216.0,24.9 L224.0,28.8 L232.0,24.6 L240.0,22.8 L248.0,21.1 L256.0,21.7 L264.0,21.7 L272.0,25.0 L280.0,23.1 L288.0,23.5 L296.0,19.8 L304.0,26.2 L312.0,18.3 L320.0,24.1 L328.0,19.2 L336.0,18.0 L344.0,20.0 L352.0,25.5 L360.0,22.4 L368.0,20.1 L376.0,26.0 L384.0,31.2 L392.0,20.1 L400.0,19.6 L408.0,19.4 L416.0,19.7 L424.0,27.2 L432.0,21.9 L440.0,33.0 L448.0,28.7 L456.0,26.8 L464.0,22.5 L472.0,22.1 L480.0,28.9 L488.0,30.3 L496.0,30.1 L504.0,26.7 L512.0,28.5 L520.0,23.4 L528.0,30.3 L536.0,27.6 L544.0,26.7 L552.0,30.5 L560.0,27.0 L568.0,21.3 L576.0,27.1 L584.0,21.6 L592.0,25.3 L600.0,27.9 L608.0,27.3 L616.0,21.7 L624.0,22.3 L632.0,23.4 L640.0,17.8 L648.0,24.6 L656.0,17.6 L664.0,19.7 L672.0,13.3 L680.0,13.7 L688.0,15.6 L696.0,13.1 L704.0,11.5 L712.0,17.7 L720.0,12.4 L728.0,19.9 L736.0,12.2 L744.0,8.0 L752.0,10.1 L760.0,14.9 L768.0,9.0 L776.0,17.3 L784.0,7.1 L792.0,13.7 L800.0,6.4 L808.0,10.0 L816.0,8.3 L824.0,7.3 L832.0,10.3 L840.0,7.9 L848.0,9.2 L856.0,11.4 L864.0,15.0 L872.0,9.6 L880.0,9.6 L888.0,15.0 L896.0,23.5 L904.0,17.0 L912.0,14.8 L920.0,14.7 L928.0,13.3 L936.0,15.4 L944.0,18.5 L952.0,18.9 L960.0,13.6 L968.0,13.9 L976.0,17.7 L984.0,16.8 L992.0,12.3 L1000.0,20.3 L1008.0,14.9 L1016.0,11.8 L1024.0,19.7 L1032.0,11.7 L1040.0,12.4 L1048.0,16.1 L1056.0,14.4 L1064.0,14.3 L1072.0,15.9 L1080.0,13.4 L1088.0,10.8 L1096.0,12.4 L1104.0,11.7 L1112.0,14.9 L1120.0,9.0 L1128.0,7.9 L1136.0,15.5 L1144.0,12.1 L1152.0,11.2 L1160.0,16.1 L1168.0,12.1 L1176.0,11.1 L1184.0,14.3 L1192.0,16.4 L1200.0,14.7 L1200,42 Z'/%3E%3Cpath fill='%23FFF4BF' d='M0,42 L0.0,16.2 L8.0,24.6 L16.0,23.1 L24.0,21.7 L32.0,23.4 L40.0,23.5 L48.0,27.2 L56.0,29.4 L64.0,25.9 L72.0,27.8 L80.0,26.5 L88.0,31.6 L96.0,28.8 L104.0,25.3 L112.0,26.6 L120.0,32.8 L128.0,27.4 L136.0,33.1 L144.0,32.9 L152.0,33.3 L160.0,34.7 L168.0,26.3 L176.0,32.7 L184.0,29.2 L192.0,33.8 L200.0,32.4 L208.0,32.1 L216.0,28.8 L224.0,32.5 L232.0,27.6 L240.0,27.7 L248.0,23.8 L256.0,24.2 L264.0,25.4 L272.0,29.6 L280.0,27.2 L288.0,27.9 L296.0,23.5 L304.0,30.4 L312.0,21.6 L320.0,27.3 L328.0,23.0 L336.0,20.6 L344.0,22.7 L352.0,29.9 L360.0,25.3 L368.0,24.5 L376.0,30.5 L384.0,34.7 L392.0,24.3 L400.0,24.1 L408.0,24.1 L416.0,22.5 L424.0,30.1 L432.0,25.4 L440.0,36.7 L448.0,31.9 L456.0,29.3 L464.0,26.4 L472.0,27.0 L480.0,32.3 L488.0,34.1 L496.0,33.6 L504.0,30.3 L512.0,33.2 L520.0,26.7 L528.0,34.4 L536.0,31.3 L544.0,30.5 L552.0,35.3 L560.0,29.7 L568.0,25.9 L576.0,30.4 L584.0,25.7 L592.0,29.8 L600.0,32.0 L608.0,30.8 L616.0,26.3 L624.0,25.0 L632.0,27.5 L640.0,21.3 L648.0,28.4 L656.0,22.2 L664.0,24.2 L672.0,17.4 L680.0,17.0 L688.0,18.7 L696.0,16.7 L704.0,14.6 L712.0,20.9 L720.0,17.3 L728.0,22.7 L736.0,16.7 L744.0,11.4 L752.0,13.5 L760.0,18.2 L768.0,11.7 L776.0,20.9 L784.0,10.0 L792.0,17.3 L800.0,9.6 L808.0,14.7 L816.0,13.1 L824.0,10.9 L832.0,14.4 L840.0,12.7 L848.0,12.5 L856.0,14.1 L864.0,18.1 L872.0,12.6 L880.0,13.8 L888.0,18.4 L896.0,26.9 L904.0,21.5 L912.0,17.9 L920.0,19.2 L928.0,17.4 L936.0,18.9 L944.0,23.1 L952.0,22.3 L960.0,18.3 L968.0,18.7 L976.0,21.5 L984.0,21.0 L992.0,17.2 L1000.0,24.7 L1008.0,19.3 L1016.0,16.5 L1024.0,24.5 L1032.0,16.1 L1040.0,17.3 L1048.0,19.3 L1056.0,18.5 L1064.0,18.5 L1072.0,19.3 L1080.0,16.9 L1088.0,13.7 L1096.0,17.3 L1104.0,15.1 L1112.0,18.6 L1120.0,13.7 L1128.0,10.9 L1136.0,20.4 L1144.0,14.9 L1152.0,13.8 L1160.0,19.5 L1168.0,15.5 L1176.0,15.9 L1184.0,19.0 L1192.0,20.8 L1200.0,18.3 L1200,42 Z'/%3E%3C/svg%3E");
+  --borde-lila-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 42' preserveAspectRatio='none'%3E%3Cpath fill='%23F3D9FF' d='M0,42 L0.0,23.7 L8.0,25.5 L16.0,19.6 L24.0,21.4 L32.0,27.7 L40.0,25.9 L48.0,23.8 L56.0,23.4 L64.0,22.2 L72.0,23.3 L80.0,23.9 L88.0,28.1 L96.0,21.2 L104.0,24.8 L112.0,25.2 L120.0,24.1 L128.0,25.4 L136.0,18.0 L144.0,19.3 L152.0,21.4 L160.0,20.4 L168.0,21.4 L176.0,23.5 L184.0,26.6 L192.0,27.0 L200.0,27.8 L208.0,20.6 L216.0,28.0 L224.0,24.6 L232.0,21.5 L240.0,24.9 L248.0,20.4 L256.0,28.7 L264.0,27.0 L272.0,21.1 L280.0,26.5 L288.0,19.7 L296.0,19.5 L304.0,21.8 L312.0,27.2 L320.0,27.0 L328.0,18.2 L336.0,17.2 L344.0,20.0 L352.0,25.6 L360.0,17.9 L368.0,22.5 L376.0,17.8 L384.0,18.8 L392.0,17.3 L400.0,19.9 L408.0,14.6 L416.0,12.2 L424.0,18.1 L432.0,20.2 L440.0,20.7 L448.0,13.1 L456.0,12.4 L464.0,12.4 L472.0,12.2 L480.0,5.6 L488.0,11.1 L496.0,7.0 L504.0,9.9 L512.0,7.7 L520.0,7.7 L528.0,7.0 L536.0,18.6 L544.0,11.1 L552.0,6.7 L560.0,7.1 L568.0,9.1 L576.0,6.5 L584.0,8.9 L592.0,10.3 L600.0,8.3 L608.0,13.1 L616.0,11.8 L624.0,9.3 L632.0,10.4 L640.0,16.7 L648.0,12.2 L656.0,15.9 L664.0,13.7 L672.0,13.6 L680.0,13.8 L688.0,15.4 L696.0,15.7 L704.0,22.4 L712.0,20.4 L720.0,16.5 L728.0,21.1 L736.0,19.5 L744.0,18.8 L752.0,15.4 L760.0,14.8 L768.0,18.0 L776.0,28.5 L784.0,18.6 L792.0,20.3 L800.0,25.2 L808.0,13.4 L816.0,17.6 L824.0,15.1 L832.0,16.7 L840.0,13.3 L848.0,15.1 L856.0,13.8 L864.0,15.4 L872.0,12.0 L880.0,18.7 L888.0,25.3 L896.0,24.3 L904.0,13.0 L912.0,14.5 L920.0,23.1 L928.0,12.3 L936.0,12.1 L944.0,19.6 L952.0,16.8 L960.0,15.6 L968.0,19.2 L976.0,17.2 L984.0,17.5 L992.0,20.2 L1000.0,19.2 L1008.0,18.1 L1016.0,22.7 L1024.0,21.4 L1032.0,24.3 L1040.0,22.7 L1048.0,26.4 L1056.0,27.0 L1064.0,23.6 L1072.0,28.2 L1080.0,26.4 L1088.0,31.0 L1096.0,26.9 L1104.0,31.1 L1112.0,28.5 L1120.0,31.9 L1128.0,32.8 L1136.0,31.0 L1144.0,30.2 L1152.0,36.0 L1160.0,36 L1168.0,25.9 L1176.0,34.8 L1184.0,25.6 L1192.0,30.3 L1200.0,32.5 L1200,42 Z'/%3E%3Cpath fill='%23DC95FF' d='M0,42 L0.0,28.2 L8.0,28.1 L16.0,24.0 L24.0,25.2 L32.0,32.0 L40.0,28.7 L48.0,28.2 L56.0,28.2 L64.0,24.9 L72.0,26.6 L80.0,27.8 L88.0,32.7 L96.0,24.3 L104.0,27.7 L112.0,28.3 L120.0,28.1 L128.0,29.8 L136.0,21.5 L144.0,22.7 L152.0,24.9 L160.0,23.8 L168.0,24.9 L176.0,26.2 L184.0,30.4 L192.0,31.9 L200.0,31.3 L208.0,25.0 L216.0,30.9 L224.0,28.8 L232.0,25.9 L240.0,29.1 L248.0,24.2 L256.0,32.4 L264.0,31.1 L272.0,25.8 L280.0,29.4 L288.0,22.4 L296.0,23.9 L304.0,26.6 L312.0,31.0 L320.0,30.6 L328.0,22.5 L336.0,20.2 L344.0,23.2 L352.0,28.6 L360.0,21.9 L368.0,25.8 L376.0,20.9 L384.0,23.0 L392.0,22.2 L400.0,23.1 L408.0,18.9 L416.0,15.7 L424.0,22.7 L432.0,24.2 L440.0,23.9 L448.0,16.1 L456.0,15.0 L464.0,16.1 L472.0,15.7 L480.0,8.5 L488.0,14.5 L496.0,10.3 L504.0,14.3 L512.0,10.6 L520.0,12.7 L528.0,10.7 L536.0,22.6 L544.0,14.8 L552.0,11.3 L560.0,11.7 L568.0,13.0 L576.0,10.2 L584.0,13.2 L592.0,14.9 L600.0,11.8 L608.0,17.4 L616.0,16.7 L624.0,13.0 L632.0,13.5 L640.0,19.8 L648.0,16.5 L656.0,20.1 L664.0,18.6 L672.0,18.2 L680.0,16.9 L688.0,18.4 L696.0,18.8 L704.0,25.4 L712.0,24.7 L720.0,21.1 L728.0,25.8 L736.0,22.6 L744.0,23.5 L752.0,18.7 L760.0,18.4 L768.0,22.3 L776.0,31.2 L784.0,21.3 L792.0,24.9 L800.0,28.4 L808.0,16.8 L816.0,21.6 L824.0,19.3 L832.0,19.2 L840.0,16.6 L848.0,18.7 L856.0,17.5 L864.0,18.4 L872.0,16.0 L880.0,23.6 L888.0,28.8 L896.0,28.2 L904.0,15.8 L912.0,17.7 L920.0,27.3 L928.0,15.1 L936.0,16.8 L944.0,24.4 L952.0,19.5 L960.0,20.5 L968.0,22.6 L976.0,21.6 L984.0,21.9 L992.0,23.4 L1000.0,23.4 L1008.0,22.2 L1016.0,27.2 L1024.0,24.6 L1032.0,28.7 L1040.0,27.6 L1048.0,30.6 L1056.0,30.8 L1064.0,26.4 L1072.0,31.9 L1080.0,29.8 L1088.0,35.3 L1096.0,31.1 L1104.0,35.0 L1112.0,31.5 L1120.0,36.0 L1128.0,36.9 L1136.0,33.9 L1144.0,34.9 L1152.0,40 L1160.0,38.8 L1168.0,30.7 L1176.0,37.7 L1184.0,28.9 L1192.0,34.6 L1200.0,36.5 L1200,42 Z'/%3E%3C/svg%3E");
+  --borde-lila-abajo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 42' preserveAspectRatio='none'%3E%3Cpath fill='%23F3D9FF' d='M0,42 L0.0,27.5 L8.0,24.9 L16.0,32.9 L24.0,31.8 L32.0,29.9 L40.0,26.8 L48.0,27.2 L56.0,32.8 L64.0,32.5 L72.0,27.9 L80.0,31.5 L88.0,32.6 L96.0,29.8 L104.0,28.5 L112.0,27.8 L120.0,31.5 L128.0,27.4 L136.0,30.1 L144.0,29.3 L152.0,25.2 L160.0,25.4 L168.0,20.8 L176.0,31.1 L184.0,23.6 L192.0,22.1 L200.0,19.7 L208.0,17.7 L216.0,17.1 L224.0,17.2 L232.0,20.9 L240.0,18.6 L248.0,14.1 L256.0,14.8 L264.0,17.9 L272.0,15.0 L280.0,23.7 L288.0,19.6 L296.0,18.0 L304.0,11.5 L312.0,20.0 L320.0,15.0 L328.0,16.9 L336.0,14.0 L344.0,15.5 L352.0,15.1 L360.0,20.0 L368.0,13.5 L376.0,15.4 L384.0,13.3 L392.0,16.4 L400.0,19.0 L408.0,19.0 L416.0,13.5 L424.0,15.5 L432.0,14.4 L440.0,20.4 L448.0,22.3 L456.0,15.6 L464.0,13.7 L472.0,15.5 L480.0,20.6 L488.0,13.2 L496.0,14.9 L504.0,14.5 L512.0,22.1 L520.0,16.8 L528.0,14.9 L536.0,16.7 L544.0,17.1 L552.0,10.7 L560.0,17.3 L568.0,17.2 L576.0,14.3 L584.0,13.6 L592.0,12.1 L600.0,13.0 L608.0,14.6 L616.0,6.5 L624.0,14.1 L632.0,5.5 L640.0,5.9 L648.0,10.5 L656.0,5.8 L664.0,9.2 L672.0,12.4 L680.0,4.0 L688.0,4.2 L696.0,5.2 L704.0,11.4 L712.0,9.5 L720.0,6.7 L728.0,8.3 L736.0,12.7 L744.0,16.1 L752.0,12.1 L760.0,15.1 L768.0,9.2 L776.0,15.5 L784.0,9.4 L792.0,17.5 L800.0,15.6 L808.0,18.5 L816.0,14.3 L824.0,21.6 L832.0,14.6 L840.0,22.2 L848.0,18.8 L856.0,22.5 L864.0,24.0 L872.0,19.3 L880.0,20.9 L888.0,19.0 L896.0,19.5 L904.0,22.7 L912.0,23.4 L920.0,31.3 L928.0,23.8 L936.0,25.4 L944.0,19.7 L952.0,26.6 L960.0,25.8 L968.0,24.5 L976.0,24.2 L984.0,26.8 L992.0,26.6 L1000.0,26.0 L1008.0,23.5 L1016.0,19.0 L1024.0,20.8 L1032.0,18.5 L1040.0,18.4 L1048.0,18.5 L1056.0,20.1 L1064.0,19.8 L1072.0,17.3 L1080.0,24.9 L1088.0,22.3 L1096.0,24.2 L1104.0,25.0 L1112.0,23.8 L1120.0,25.3 L1128.0,22.2 L1136.0,22.4 L1144.0,24.3 L1152.0,18.9 L1160.0,24.2 L1168.0,24.1 L1176.0,21.7 L1184.0,23.1 L1192.0,28.0 L1200.0,23.1 L1200,42 Z'/%3E%3Cpath fill='%23DC95FF' d='M0,42 L0.0,30.8 L8.0,29.0 L16.0,37.9 L24.0,36.5 L32.0,33.4 L40.0,30.3 L48.0,31.7 L56.0,36.0 L64.0,36.0 L72.0,30.4 L80.0,34.5 L88.0,36.5 L96.0,34.0 L104.0,32.5 L112.0,31.2 L120.0,36.4 L128.0,31.5 L136.0,33.0 L144.0,32.0 L152.0,30.1 L160.0,30.4 L168.0,25.6 L176.0,35.1 L184.0,26.9 L192.0,24.8 L200.0,22.8 L208.0,20.8 L216.0,21.9 L224.0,21.9 L232.0,25.3 L240.0,21.5 L248.0,17.2 L256.0,18.0 L264.0,22.8 L272.0,17.9 L280.0,28.2 L288.0,23.8 L296.0,21.9 L304.0,16.4 L312.0,23.2 L320.0,18.8 L328.0,19.8 L336.0,16.7 L344.0,18.1 L352.0,18.4 L360.0,22.8 L368.0,16.2 L376.0,20.4 L384.0,16.5 L392.0,21.1 L400.0,23.3 L408.0,23.3 L416.0,17.6 L424.0,20.4 L432.0,19.1 L440.0,24.7 L448.0,26.2 L456.0,19.8 L464.0,18.0 L472.0,19.4 L480.0,24.4 L488.0,16.1 L496.0,19.5 L504.0,18.2 L512.0,24.8 L520.0,19.7 L528.0,19.6 L536.0,19.8 L544.0,20.6 L552.0,14.9 L560.0,22.0 L568.0,20.5 L576.0,17.8 L584.0,17.2 L592.0,14.7 L600.0,17.7 L608.0,17.1 L616.0,11.4 L624.0,17.0 L632.0,8.4 L640.0,10.5 L648.0,15.1 L656.0,8.9 L664.0,13.1 L672.0,16.1 L680.0,8.3 L688.0,7.2 L696.0,9.8 L704.0,16.4 L712.0,13.8 L720.0,11.5 L728.0,13.1 L736.0,16.1 L744.0,20.7 L752.0,16.7 L760.0,19.1 L768.0,12.0 L776.0,19.5 L784.0,14.2 L792.0,20.8 L800.0,19.7 L808.0,23.2 L816.0,18.3 L824.0,24.2 L832.0,18.7 L840.0,25.3 L848.0,23.4 L856.0,26.7 L864.0,27.3 L872.0,24.0 L880.0,25.0 L888.0,22.3 L896.0,24.1 L904.0,27.4 L912.0,28.1 L920.0,36.0 L928.0,27.9 L936.0,29.6 L944.0,23.7 L952.0,30.4 L960.0,30.8 L968.0,27.9 L976.0,26.9 L984.0,31.1 L992.0,30.3 L1000.0,29.9 L1008.0,27.5 L1016.0,22.1 L1024.0,23.8 L1032.0,21.2 L1040.0,22.9 L1048.0,23.3 L1056.0,24.3 L1064.0,22.6 L1072.0,22.2 L1080.0,29.5 L1088.0,26.1 L1096.0,26.7 L1104.0,29.6 L1112.0,27.9 L1120.0,29.4 L1128.0,24.7 L1136.0,26.7 L1144.0,26.9 L1152.0,22.6 L1160.0,27.1 L1168.0,27.5 L1176.0,26.4 L1184.0,27.5 L1192.0,32.5 L1200.0,26.3 L1200,42 Z'/%3E%3C/svg%3E");
+  --tira-rota: polygon(0.0% 55%, 1.7% 30%, 3.3% 37%, 5.0% 11%, 6.7% 16%, 8.3% 11%, 10.0% 2%, 11.7% 15%, 13.3% 1%, 15.0% 13%, 16.7% 2%, 18.3% 3%, 20.0% 13%, 21.7% 25%, 23.3% 4%, 25.0% 7%, 26.7% 19%, 28.3% 28%, 30.0% 17%, 31.7% 12%, 33.3% 29%, 35.0% 1%, 36.7% 26%, 38.3% 9%, 40.0% 4%, 41.7% 4%, 43.3% 9%, 45.0% 24%, 46.7% 5%, 48.3% 17%, 50.0% 19%, 51.7% 11%, 53.3% 16%, 55.0% 2%, 56.7% 2%, 58.3% 6%, 60.0% 20%, 61.7% 13%, 63.3% 9%, 65.0% 18%, 66.7% 14%, 68.3% 9%, 70.0% 24%, 71.7% 21%, 73.3% 7%, 75.0% 17%, 76.7% 16%, 78.3% 26%, 80.0% 22%, 81.7% 9%, 83.3% 29%, 85.0% 4%, 86.7% 13%, 88.3% 23%, 90.0% 5%, 91.7% 15%, 93.3% 1%, 95.0% 29%, 96.7% 40%, 98.3% 42%, 100.0% 40%, 100.0% 70%, 98.3% 91%, 96.7% 88%, 95.0% 87%, 93.3% 84%, 91.7% 95%, 90.0% 98%, 88.3% 84%, 86.7% 90%, 85.0% 72%, 83.3% 91%, 81.7% 89%, 80.0% 100%, 78.3% 95%, 76.7% 79%, 75.0% 82%, 73.3% 90%, 71.7% 71%, 70.0% 84%, 68.3% 75%, 66.7% 74%, 65.0% 72%, 63.3% 93%, 61.7% 74%, 60.0% 77%, 58.3% 82%, 56.7% 96%, 55.0% 72%, 53.3% 83%, 51.7% 86%, 50.0% 97%, 48.3% 95%, 46.7% 96%, 45.0% 78%, 43.3% 82%, 41.7% 81%, 40.0% 97%, 38.3% 99%, 36.7% 75%, 35.0% 75%, 33.3% 77%, 31.7% 77%, 30.0% 85%, 28.3% 88%, 26.7% 78%, 25.0% 70%, 23.3% 83%, 21.7% 81%, 20.0% 87%, 18.3% 99%, 16.7% 91%, 15.0% 85%, 13.3% 89%, 11.7% 90%, 10.0% 72%, 8.3% 97%, 6.7% 93%, 5.0% 96%, 3.3% 94%, 1.7% 82%, 0.0% 85%);
+  --borde-noche-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 42' preserveAspectRatio='none'%3E%3Cpath fill='%23E9DFC6' d='M0,42 L0.0,12.7 L8.0,12.0 L16.0,5.5 L24.0,13.7 L32.0,13.3 L40.0,9.5 L48.0,10.3 L56.0,5.7 L64.0,8.3 L72.0,12.9 L80.0,13.5 L88.0,12.3 L96.0,7.1 L104.0,9.4 L112.0,16.7 L120.0,10.9 L128.0,13.6 L136.0,11.0 L144.0,15.8 L152.0,18.0 L160.0,13.6 L168.0,12.0 L176.0,13.7 L184.0,11.3 L192.0,14.5 L200.0,19.0 L208.0,14.7 L216.0,27.2 L224.0,12.2 L232.0,27.7 L240.0,15.3 L248.0,17.7 L256.0,20.4 L264.0,18.4 L272.0,19.9 L280.0,14.4 L288.0,18.0 L296.0,17.5 L304.0,27.1 L312.0,11.1 L320.0,15.5 L328.0,12.8 L336.0,14.5 L344.0,12.2 L352.0,9.9 L360.0,15.2 L368.0,19.3 L376.0,13.7 L384.0,11.0 L392.0,16.3 L400.0,21.4 L408.0,9.4 L416.0,16.9 L424.0,16.2 L432.0,15.6 L440.0,11.3 L448.0,12.1 L456.0,13.9 L464.0,20.8 L472.0,21.2 L480.0,17.4 L488.0,18.0 L496.0,18.0 L504.0,18.5 L512.0,24.5 L520.0,21.1 L528.0,18.1 L536.0,25.1 L544.0,22.0 L552.0,26.5 L560.0,26.2 L568.0,24.1 L576.0,24.0 L584.0,28.9 L592.0,25.2 L600.0,28.9 L608.0,23.5 L616.0,26.0 L624.0,28.2 L632.0,30.1 L640.0,27.5 L648.0,31.1 L656.0,27.7 L664.0,32.3 L672.0,33.1 L680.0,28.8 L688.0,25.4 L696.0,32.1 L704.0,29.6 L712.0,29.5 L720.0,29.6 L728.0,28.1 L736.0,27.3 L744.0,27.0 L752.0,21.0 L760.0,24.2 L768.0,21.8 L776.0,31.9 L784.0,26.5 L792.0,21.3 L800.0,26.7 L808.0,21.1 L816.0,22.7 L824.0,31.9 L832.0,19.4 L840.0,17.7 L848.0,27.4 L856.0,17.3 L864.0,19.4 L872.0,25.0 L880.0,20.2 L888.0,22.2 L896.0,17.8 L904.0,21.8 L912.0,25.6 L920.0,20.2 L928.0,17.3 L936.0,22.6 L944.0,19.0 L952.0,25.9 L960.0,22.0 L968.0,21.0 L976.0,21.9 L984.0,26.9 L992.0,21.1 L1000.0,23.3 L1008.0,21.8 L1016.0,23.3 L1024.0,23.1 L1032.0,24.3 L1040.0,21.2 L1048.0,32.9 L1056.0,20.6 L1064.0,24.8 L1072.0,19.8 L1080.0,25.8 L1088.0,21.9 L1096.0,21.7 L1104.0,22.0 L1112.0,21.6 L1120.0,18.9 L1128.0,16.1 L1136.0,16.9 L1144.0,18.7 L1152.0,11.6 L1160.0,14.6 L1168.0,17.8 L1176.0,9.3 L1184.0,12.3 L1192.0,14.2 L1200.0,11.5 L1200,42 Z'/%3E%3Cpath fill='%231C1620' d='M0,42 L0.0,16.2 L8.0,15.5 L16.0,10.1 L24.0,16.7 L32.0,16.5 L40.0,14.1 L48.0,13.0 L56.0,10.3 L64.0,12.5 L72.0,16.5 L80.0,16.7 L88.0,16.8 L96.0,11.9 L104.0,12.3 L112.0,20.4 L120.0,14.8 L128.0,17.3 L136.0,14.3 L144.0,18.7 L152.0,22.0 L160.0,18.1 L168.0,14.7 L176.0,16.8 L184.0,15.8 L192.0,19.0 L200.0,23.2 L208.0,17.3 L216.0,31.5 L224.0,17.1 L232.0,32.7 L240.0,19.6 L248.0,20.3 L256.0,25.0 L264.0,21.4 L272.0,24.0 L280.0,19.3 L288.0,22.3 L296.0,20.3 L304.0,30.3 L312.0,15.9 L320.0,18.4 L328.0,16.8 L336.0,18.0 L344.0,15.1 L352.0,14.0 L360.0,17.8 L368.0,22.1 L376.0,17.1 L384.0,13.7 L392.0,18.9 L400.0,25.3 L408.0,13.8 L416.0,21.6 L424.0,19.0 L432.0,19.2 L440.0,14.6 L448.0,16.1 L456.0,17.6 L464.0,25.6 L472.0,24.6 L480.0,20.0 L488.0,22.2 L496.0,20.9 L504.0,22.6 L512.0,28.3 L520.0,25.9 L528.0,22.0 L536.0,29.2 L544.0,25.2 L552.0,30.4 L560.0,29.3 L568.0,28.5 L576.0,27.8 L584.0,31.7 L592.0,28.3 L600.0,32.3 L608.0,27.8 L616.0,28.9 L624.0,32.5 L632.0,34.2 L640.0,30.2 L648.0,35.3 L656.0,30.4 L664.0,35.1 L672.0,37.1 L680.0,31.9 L688.0,30.1 L696.0,35.8 L704.0,32.9 L712.0,34.0 L720.0,32.2 L728.0,32.4 L736.0,29.9 L744.0,29.9 L752.0,25.9 L760.0,28.4 L768.0,24.9 L776.0,34.7 L784.0,31.4 L792.0,25.5 L800.0,31.3 L808.0,23.9 L816.0,26.8 L824.0,35.3 L832.0,22.5 L840.0,21.0 L848.0,31.4 L856.0,20.7 L864.0,22.9 L872.0,27.8 L880.0,24.8 L888.0,26.3 L896.0,22.3 L904.0,25.4 L912.0,30.2 L920.0,24.0 L928.0,21.3 L936.0,26.5 L944.0,23.4 L952.0,29.4 L960.0,24.7 L968.0,23.6 L976.0,24.9 L984.0,29.5 L992.0,25.8 L1000.0,27.0 L1008.0,26.2 L1016.0,25.8 L1024.0,26.8 L1032.0,29.0 L1040.0,25.2 L1048.0,36.5 L1056.0,24.3 L1064.0,27.5 L1072.0,22.7 L1080.0,28.7 L1088.0,25.3 L1096.0,25.2 L1104.0,26.7 L1112.0,24.5 L1120.0,22.0 L1128.0,19.3 L1136.0,19.8 L1144.0,21.9 L1152.0,14.7 L1160.0,18.3 L1168.0,20.4 L1176.0,14.1 L1184.0,15.7 L1192.0,19.0 L1200.0,15.7 L1200,42 Z'/%3E%3C/svg%3E");
+  --alto-borde: clamp(28px, 3.5vw, 42px);
 }
 
 /* ---------- base ---------- */
@@ -32,10 +41,10 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background-color: var(--crema);
+  background-color: var(--noche);
   background-image: var(--grano);
   background-size: 220px;
-  color: var(--tinta);
+  color: var(--crema);
   font-family: var(--f-texto);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.6;
@@ -51,7 +60,7 @@ body::after {
   pointer-events: none;
   background-image: var(--grano);
   background-size: 180px;
-  opacity: 0.18;
+  opacity: 0.1;
   mix-blend-mode: multiply;
   animation: grano 0.9s steps(5) infinite;
 }
@@ -71,7 +80,9 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; font-weight: 400; }
 ul, ol { margin: 0; padding: 0; }
 
-:focus-visible { outline: 3px solid var(--morado); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+.banda :focus-visible { outline-color: var(--morado); }
+.banda--lila :focus-visible { outline-color: var(--tinta); }
 
 .oculto {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -80,7 +91,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .saltar {
   position: absolute; left: 1rem; top: -4rem; z-index: 200;
-  background: var(--amarillo); color: var(--tinta); padding: 0.6rem 1rem; font-weight: 600;
+  background: var(--rosa); color: var(--tinta); padding: 0.6rem 1rem; font-weight: 600;
 }
 .saltar:focus { top: 1rem; }
 
@@ -101,14 +112,16 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 .folio {
   margin: 0;
   font-family: var(--f-maquina);
-  color: var(--rojo);
+  color: var(--lila);
   font-size: clamp(1.25rem, 2.5vw, 2rem);
   line-height: 1;
 }
+.banda .folio { color: var(--rojo); }
 
 .etiqueta {
   margin: 0 0 0.5rem;
-  font-family: var(--f-estarcido);
+  font-family: var(--f-texto);
+  font-weight: 600;
   font-size: 0.85rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -116,42 +129,53 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 
 .meta {
   margin: 0;
-  font-family: var(--f-maquina);
+  font-family: var(--f-texto);
   font-size: 0.9rem;
 }
 
-.logro {
+/* Sello de goma para reconocimientos: no parece link, se ve como premio */
+.sello {
   display: inline-block;
-  margin: 0.5rem 0;
-  font-family: var(--f-maquina);
+  max-width: 17rem;
+  margin: 0.75rem 0;
+  padding: 0.45rem 0.75rem;
+  border: 2px solid var(--rojo);
+  border-radius: 4px;
+  background: var(--crema);
+  box-shadow: inset 0 0 0 2px var(--crema), inset 0 0 0 3px var(--rojo);
   color: var(--rojo);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
 }
 
 .boton {
   display: inline-block;
   margin-top: 1rem;
   padding: 0.7rem 1.2rem;
-  background: var(--tinta);
-  color: var(--crema);
-  font-family: var(--f-estarcido);
+  border: 2px solid var(--lila);
+  color: var(--lila);
+  font-family: var(--f-maquina);
   font-size: 1rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 5px 5px 0 var(--amarillo);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.boton:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--amarillo); }
-.boton--claro { background: var(--amarillo); color: var(--tinta); box-shadow: 5px 5px 0 var(--rojo); }
-.boton--claro:hover { box-shadow: 7px 7px 0 var(--rojo); }
+.boton::after { content: ' →'; }
+.boton:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--lila); }
+.banda .boton { border-color: var(--tinta); background: var(--tinta); color: var(--crema); box-shadow: 5px 5px 0 var(--lila); }
+.banda .boton:hover { box-shadow: 7px 7px 0 var(--lila); }
+.banda .boton--claro { border-color: var(--tinta); background: var(--rosa); color: var(--tinta); box-shadow: 5px 5px 0 var(--rojo); }
+.banda .boton--claro:hover { box-shadow: 7px 7px 0 var(--rojo); }
+
 
 /* Subtítulo amarillo tipo Wong Kar-wai: siempre sobre fondo oscuro */
 .subtitulo {
   margin: 0;
-  color: var(--amarillo);
+  color: var(--crema);
   font-family: var(--f-texto);
   font-weight: 600;
   font-size: clamp(1rem, 2.2vw, 1.5rem);
@@ -159,14 +183,52 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   text-shadow: 0 1px 2px #000, 0 0 1px #000;
 }
 
-/* Manchas de color plano, como en la revista collage */
-.mancha { position: absolute; pointer-events: none; clip-path: var(--rasgado); }
-.mancha--amarilla { background: var(--amarillo); }
-.mancha--roja { background: var(--rojo); }
-.mancha--morada { background: var(--morado); }
+/* Adornos dibujados a mano (estrellas, rayas, tiras de película) */
+.deco { position: absolute; pointer-events: none; height: auto; }
 
 /* Borde de papel rasgado */
 .rasgado { clip-path: var(--rasgado); }
+
+/* Banda de papel a todo lo ancho, con bordes rasgados arriba y abajo */
+.banda {
+  --banda: var(--crema);
+  position: relative;
+  max-width: none;
+  margin: 3.5rem 0;
+  padding: clamp(3rem, 7vw, 5rem) max(var(--margen), calc((100% - var(--ancho)) / 2 + var(--margen)));
+  background: var(--banda);
+  color: var(--tinta);
+}
+.banda--lila { --banda: var(--lila); }
+.banda::before, .banda::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: var(--alto-borde);
+  background: var(--borde-crema-arriba) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+.banda::before { top: calc(1px - var(--alto-borde)); }
+.banda::after { bottom: calc(1px - var(--alto-borde)); background-image: var(--borde-crema-abajo); transform: scaleY(-1); }
+.banda--lila::before { background-image: var(--borde-lila-arriba); }
+.banda--lila::after { background-image: var(--borde-lila-abajo); }
+/* Contacto usa los mismos bordes volteados para que no se vea igual a Proyectos */
+.contacto::before { transform: scaleX(-1); }
+.contacto::after { transform: scale(-1, -1); }
+
+/* Tira morada rota que asoma por detrás del papel, como en un collage */
+.tira-rota {
+  position: absolute;
+  z-index: 0;
+  top: calc(-1 * var(--alto-borde) - 6px);
+  height: 44px;
+  background: var(--morado);
+  clip-path: var(--tira-rota);
+  pointer-events: none;
+}
+.tira-rota--derecha { left: 42%; right: 0; }
+.tira-rota--izquierda { left: 0; right: 50%; }
 
 /* Marco de tira de película de 16 mm con perforaciones */
 .pelicula {
@@ -200,13 +262,13 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 
 .marca { display: flex; flex-direction: column; text-decoration: none; margin-right: auto; line-height: 1.1; }
 .marca__nombre { font-family: var(--f-titulo); font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.02em; }
-.marca__oficio { font-family: var(--f-maquina); font-size: 0.85rem; color: var(--morado); }
+.marca__oficio { font-size: 0.85rem; color: var(--lila); }
 
-.menu ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; }
+.menu ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; }
 .menu a {
   font-weight: 600;
   font-size: 0.8rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   padding: 0.4rem 0;
@@ -218,72 +280,127 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 .idioma {
   min-width: 3rem;
   padding: 0.4rem 0.7rem;
-  border: 2px solid var(--tinta);
-  background: var(--amarillo);
-  color: var(--tinta);
-  font-family: var(--f-estarcido);
-  font-size: 1rem;
+  border: 2px solid var(--crema);
+  background: transparent;
+  color: var(--crema);
+  font-family: var(--f-texto);
+  font-weight: 600;
+  font-size: 0.9rem;
   letter-spacing: 0.15em;
   cursor: pointer;
 }
-.idioma:hover { background: var(--tinta); color: var(--amarillo); }
+.idioma:hover { background: var(--crema); color: var(--tinta); }
 
 /* ---------- portada ---------- */
 
 .portada {
   position: relative;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
   max-width: var(--ancho);
   margin: 0 auto;
-  padding: clamp(2rem, 6vw, 5rem) var(--margen) clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(2rem, 6vw, 4rem) var(--margen) clamp(3rem, 7vw, 5rem);
   overflow: hidden;
   isolation: isolate;
 }
-.portada .folio { position: absolute; top: 1rem; right: var(--margen); }
-.portada .mancha--amarilla { z-index: -1; width: clamp(140px, 32vw, 420px); height: clamp(110px, 22vw, 300px); right: 6%; top: 18%; transform: rotate(-4deg); }
-.portada .mancha--roja { z-index: -1; width: clamp(70px, 12vw, 160px); height: clamp(110px, 20vw, 260px); left: 52%; bottom: 8%; transform: rotate(6deg); }
+@media (min-width: 800px) {
+  .portada { grid-template-columns: 1.15fr 1fr; }
+}
+.portada__texto { position: relative; z-index: 1; }
 
 .portada__titulo {
   font-family: var(--f-titulo);
-  font-size: clamp(4.5rem, 19vw, 15rem);
-  line-height: 0.82;
+  font-size: clamp(4.5rem, 19vw, 9.5rem);
+  line-height: 0.88;
   text-transform: uppercase;
   letter-spacing: -0.01em;
 }
+@media (min-width: 800px) {
+  .portada__titulo { font-size: clamp(5rem, 10.5vw, 9.5rem); }
+}
 .portada__titulo span { display: block; }
-.portada__titulo span:last-child { margin-left: clamp(1rem, 10vw, 9rem); }
+.portada__titulo span:last-child { color: var(--morado); }
+
+.portada__garabato { width: clamp(160px, 28vw, 300px); margin: 0.25rem 0 0 -1.25rem; transform: rotate(-3deg); }
 
 .portada__oficio {
-  max-width: 30ch;
-  margin: 1.75rem 0 0;
-  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-/* Créditos escalonados, como el inicio de una película */
-.creditos {
-  list-style: none;
-  margin: 2rem 0 0;
-  max-width: 34rem;
-  font-family: var(--f-estarcido);
-  font-size: clamp(0.85rem, 1.6vw, 1rem);
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  text-align: center;
-}
-.creditos li:nth-child(odd) { transform: translateX(-1.5rem); }
-.creditos li:nth-child(even) { transform: translateX(1.5rem); }
-.creditos li:last-child { margin-top: 0.4rem; font-size: 0.75em; color: var(--morado); }
-
-.portada__practica {
-  display: inline-block;
-  margin: 2rem 0 0;
-  padding: 0.35rem 0.75rem;
-  background: var(--tinta);
-  color: var(--amarillo);
+  max-width: 34ch;
+  margin: 1.25rem 0 0;
   font-family: var(--f-maquina);
-  transform: rotate(-1.5deg);
+  font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+  line-height: 1.45;
 }
+.portada__enlace {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid var(--morado);
+  color: var(--lila);
+  font-family: var(--f-maquina);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.portada__enlace:hover, .portada__enlace:focus-visible { color: var(--crema); border-color: var(--rojo); }
+
+/* Foto de fondo: Lina queda a la derecha y la capa oscura a la izquierda deja leer el nombre */
+.portada { min-height: clamp(520px, 72vh, 780px); }
+/* Blanco y negro con contraste alto; la capa morada encima lo vuelve duotono */
+.portada__fondo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 75% 30%; filter: grayscale(1) contrast(1.15) brightness(1.55); }
+.portada::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(28, 16, 36, 0.93) 0%, rgba(36, 16, 47, 0.6) 42%, rgba(60, 26, 90, 0.08) 100%);
+}
+/* La foto termina rasgada antes del reel, con la fibra clara del papel */
+.portada::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: var(--alto-borde);
+  background: var(--borde-noche-arriba) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 799px) {
+  .portada { align-items: end; }
+  .portada::before { background: linear-gradient(rgba(36, 16, 47, 0.15) 20%, rgba(28, 16, 36, 0.93) 70%); }
+}
+
+/* Collage en la esquina: papel crema rasgado y dos tiras moradas rotas */
+.portada__papel, .portada__cinta { position: absolute; pointer-events: none; }
+.portada__papel {
+  right: 7%;
+  bottom: calc(var(--alto-borde) + 2.5rem);
+  padding: 0.9rem 1.4rem 1.1rem;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: var(--f-maquina);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  clip-path: var(--rasgado);
+  transform: rotate(-5deg);
+}
+.portada__cinta { height: 40px; background: var(--morado); clip-path: var(--tira-rota); }
+.portada__cinta--1 { width: clamp(220px, 30vw, 420px); right: -2%; bottom: calc(var(--alto-borde) + 5.5rem); transform: rotate(-9deg); opacity: 0.92; }
+.portada__cinta--2 { width: clamp(150px, 18vw, 260px); right: 18%; bottom: calc(var(--alto-borde) + 0.5rem); transform: rotate(6deg); background: var(--lila); }
+@media (max-width: 799px) {
+  .portada__papel { left: 1rem; right: auto; top: 1.5rem; bottom: auto; font-size: 0.8rem; transform: rotate(4deg); }
+  .portada__cinta--1 { width: 180px; top: 5.2rem; bottom: auto; left: -30px; right: auto; transform: rotate(7deg); }
+  .portada__cinta--2 { display: none; }
+}
+
+.deco--estrella { width: 64px; top: 1rem; left: 42%; transform: rotate(-12deg); }
+.deco--rayas { width: 56px; top: 1.5rem; right: 4%; }
+.deco--tira { width: clamp(70px, 7vw, 110px); right: 2.5%; top: 9%; transform: rotate(28deg); opacity: 0.9; }
+
+/* Entrada: el nombre cae como un sello y la estrella se tambalea (se apaga con movimiento reducido) */
+.portada__titulo span { animation: sello 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.portada__titulo span:last-child { animation-delay: 0.12s; }
+.deco--estrella { animation: tambaleo 0.9s ease-in-out 0.5s both; }
+@keyframes sello { from { opacity: 0; transform: scale(1.18) rotate(-2deg); } to { opacity: 1; transform: none; } }
+@keyframes tambaleo { 0%, 100% { rotate: 0deg; } 30% { rotate: 16deg; } 65% { rotate: -9deg; } }
 
 /* ---------- reel ---------- */
 
@@ -300,6 +417,8 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   overflow: hidden;
 }
 .pantalla iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pantalla__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel .boton { margin-top: 1.25rem; }
 
 /* Mientras no hay video: encuadre panorámico 2.39:1 con luz de neón */
 .pantalla--pendiente {
@@ -309,9 +428,9 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   justify-content: center;
   padding: 0 1rem clamp(1rem, 4vw, 2.5rem);
   background:
-    radial-gradient(ellipse at 28% 45%, rgba(200, 16, 46, 0.6), transparent 55%),
-    radial-gradient(ellipse at 72% 40%, rgba(91, 42, 134, 0.85), transparent 60%),
-    radial-gradient(ellipse at 55% 90%, rgba(245, 208, 59, 0.18), transparent 50%),
+    radial-gradient(ellipse at 28% 45%, rgba(255, 190, 251, 0.5), transparent 55%),
+    radial-gradient(ellipse at 72% 40%, rgba(140, 86, 212, 0.85), transparent 60%),
+    radial-gradient(ellipse at 55% 90%, rgba(255, 244, 191, 0.18), transparent 50%),
     var(--morado-noche);
   border-top: clamp(10px, 2vw, 22px) solid #000;
   border-bottom: clamp(10px, 2vw, 22px) solid #000;
@@ -350,87 +469,92 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 /* ---------- secciones ---------- */
 
 .seccion {
+  position: relative;
   max-width: var(--ancho);
   margin: 0 auto;
   padding: clamp(3.5rem, 9vw, 7rem) var(--margen) 0;
 }
+/* Cabecera, portada, reel e inicio/fotografía usan el mismo ancho amplio que Proyectos */
+.cabecera, .portada, .reel, .seccion--ancha, .pie { max-width: none; }
+.seccion.banda { max-width: none; margin: clamp(4rem, 9vw, 7rem) 0; }
+/* Cuando la banda abre la página, poco espacio oscuro arriba */
+main > section.banda:first-of-type { margin-top: 2.25rem; }
 
+/* Folio arriba, título con una línea que corre hasta el borde, intro debajo */
 .seccion__cabecera {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.25rem;
-  margin-bottom: clamp(1.5rem, 4vw, 3rem);
-  border-bottom: 3px solid var(--tinta);
-  padding-bottom: 0.75rem;
-}
-.seccion__cabecera h2 {
-  font-family: var(--f-titulo);
-  font-size: clamp(2.75rem, 9vw, 6.5rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-}
-.seccion__intro { flex-basis: 100%; max-width: 52ch; margin: 0.75rem 0 0; }
-
-/* ---------- destacado ---------- */
-
-.destacado {
-  display: grid;
-  gap: clamp(1.25rem, 4vw, 3rem);
   align-items: center;
-  margin-bottom: clamp(3rem, 7vw, 5rem);
+  gap: 0.25rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
-@media (min-width: 800px) {
-  .destacado { grid-template-columns: 1.5fr 1fr; }
-}
-.destacado__imagen { transform: rotate(-1deg); }
-.destacado__imagen img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter 0.4s ease; }
-.destacado__imagen:hover img { filter: none; }
-
-.destacado__titulo {
+.seccion__cabecera::after { content: ''; flex: 1 1 4rem; height: 2px; background: currentColor; }
+.seccion__cabecera .folio { flex-basis: 100%; }
+.seccion__cabecera :is(h1, h2) {
   font-family: var(--f-titulo);
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 0.9;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 0.95;
   text-transform: uppercase;
-  margin: 0.25rem 0 0.75rem;
 }
-.destacado__titulo a { text-decoration: none; }
-.destacado__titulo a:hover { color: var(--morado); }
-.destacado .rol { margin: 0.5rem 0; font-size: 1.15rem; font-weight: 500; }
+.seccion__intro { order: 2; flex-basis: 100%; max-width: 52ch; margin: 0.75rem 0 0; }
 
 /* ---------- tarjetas ---------- */
 
 .tarjetas {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
-  gap: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.25rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: clamp(2.5rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2.25rem);
 }
 
-.tarjeta { --acento: var(--morado); position: relative; }
-.tarjeta--roja { --acento: var(--rojo); }
-.tarjeta--amarilla { --acento: var(--amarillo); }
-.tarjeta:nth-child(even) { transform: translateY(1.5rem); }
+/* Color de la cinta por tipo de obra: documental lila, serie rosa, ficción rojo */
+.tarjeta { --acento: var(--lila); --acento-texto: var(--tinta); }
+.tarjeta--serie { --acento: var(--rosa); }
+.tarjeta--ficcion { --acento: var(--rojo); --acento-texto: var(--crema); }
+/* El destacado ocupa toda la fila, en panorámico */
+.tarjeta--destacada { grid-column: 1 / -1; }
 
-.tarjeta > a { display: block; text-decoration: none; }
+/* Toda la tarjeta es el enlace: se levanta un poco al pasar el mouse */
+.tarjeta > a { display: block; text-decoration: none; transition: transform 0.25s ease; }
+.tarjeta > a:hover, .tarjeta > a:focus-visible { transform: translateY(-6px); }
+
+/* Duotono morado: la foto en blanco y negro teñida; al pasar el mouse vuelve su color */
 .tarjeta__imagen { position: relative; overflow: hidden; }
-.tarjeta__imagen img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter 0.4s ease, transform 0.6s ease; }
-.tarjeta__mancha {
+.tarjeta__imagen img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter 0.4s ease, transform 0.6s ease; }
+.tarjeta__imagen::after {
+  content: '';
   position: absolute;
-  width: 42%; height: 46%;
-  right: 8%; top: 12%;
-  background: var(--acento);
-  mix-blend-mode: multiply;
-  clip-path: var(--rasgado);
+  inset: 0;
+  background: var(--morado);
+  mix-blend-mode: color;
   transition: opacity 0.4s ease;
 }
 .tarjeta > a:hover img, .tarjeta > a:focus-visible img { filter: none; transform: scale(1.03); }
-.tarjeta > a:hover .tarjeta__mancha, .tarjeta > a:focus-visible .tarjeta__mancha { opacity: 0; }
+.tarjeta > a:hover .tarjeta__imagen::after, .tarjeta > a:focus-visible .tarjeta__imagen::after { opacity: 0; }
+.tarjeta--destacada .tarjeta__imagen img { aspect-ratio: 2.39 / 1; }
+/* Loop corto en silencio: aparece encima de la foto al pasar el mouse */
+.tarjeta__loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s ease; }
+.tarjeta > a:hover .tarjeta__loop, .tarjeta > a:focus-visible .tarjeta__loop { opacity: 1; }
+.tarjeta__imagen .sello { position: absolute; z-index: 1; top: 0.9rem; right: 0.9rem; margin: 0; }
 
-.tarjeta__folio { display: block; margin-top: 0.75rem; font-family: var(--f-maquina); color: var(--rojo); }
-.tarjeta__titulo { font-family: var(--f-titulo); font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1; text-transform: uppercase; margin: 0.15rem 0 0.35rem; }
-.tarjeta__rol { margin: 0 0 0.25rem; font-weight: 500; }
-.tarjeta > a:hover .tarjeta__titulo { color: var(--morado); }
+/* Cinta con el tipo de obra, montada sobre la foto */
+.tarjeta__cinta {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: -1.1rem 0 0.6rem 0.75rem;
+  padding: 0.2rem 0.7rem;
+  background: var(--acento);
+  color: var(--acento-texto);
+  font-family: var(--f-maquina);
+  font-size: 0.9rem;
+  transform: rotate(-2deg);
+  transition: transform 0.25s ease;
+}
+.tarjeta > a:hover .tarjeta__cinta { transform: rotate(-5deg) translateY(-2px); }
+.tarjeta__titulo { font-family: var(--f-titulo); font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1; text-transform: uppercase; margin: 0 0 0.35rem; }
+.tarjeta--destacada .tarjeta__titulo { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.tarjeta__rol { margin: 0 0 0.2rem; font-weight: 500; }
 
 /* ---------- fotografía: tira de película ---------- */
 
@@ -451,25 +575,108 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   background-position: 0 12px, 0 calc(100% - 12px);
   background-repeat: no-repeat;
   background-attachment: local;
-  scrollbar-color: var(--amarillo) var(--tinta);
 }
 .tira__cuadro { flex: 0 0 clamp(220px, 38vw, 340px); scroll-snap-align: start; }
 .tira__cuadro img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.tira__cuadro figcaption { margin-top: 0.5rem; color: var(--amarillo); font-family: var(--f-maquina); font-size: 0.85rem; }
+.tira__cuadro figcaption { margin-top: 0.5rem; color: var(--crema); font-size: 0.85rem; }
+
+/* Visor: la foto elegida en grande dentro de un fotograma; las miniaturas debajo */
+.visor { margin-bottom: 1.25rem; }
+.visor__marco { display: flex; justify-content: center; }
+.visor__foto { width: 100%; aspect-ratio: 3 / 2; max-height: 70vh; object-fit: contain; }
+.visor__pie { display: flex; justify-content: space-between; gap: 1rem; margin: 0.75rem 0 0; font-size: 0.95rem; }
+.visor__cuenta { color: var(--lila); white-space: nowrap; }
+.visor .carrusel__flecha--antes { left: 1rem; }
+.visor .carrusel__flecha--despues { right: 1rem; }
+
+.tira--miniaturas { padding-block: 30px; }
+.tira--miniaturas .tira__cuadro { flex-basis: clamp(96px, 13vw, 150px); }
+.tira__boton { display: block; width: 100%; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; opacity: 0.55; transition: opacity 0.2s ease, border-color 0.2s ease; }
+.tira__boton:hover { opacity: 0.85; }
+.tira__boton[aria-pressed="true"] { border-color: var(--lila); opacity: 1; }
+.tira__boton img { aspect-ratio: 1; }
+
+/* ---------- carrusel: flechas a los lados y puntos debajo, sin barra ---------- */
+
+.carrusel { position: relative; }
+.carrusel__pista { position: relative; scroll-behavior: smooth; scrollbar-width: none; }
+.carrusel__pista::-webkit-scrollbar { display: none; }
+
+.carrusel__flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 48px; height: 48px;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--crema);
+  color: var(--tinta);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--morado);
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.carrusel__flecha:hover { transform: translateY(-50%) scale(1.08); }
+.carrusel__flecha:disabled { opacity: 0; pointer-events: none; }
+.carrusel__flecha--antes { left: -0.75rem; }
+.carrusel__flecha--despues { right: -0.75rem; }
+
+.carrusel__puntos { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.15rem; margin-top: 1rem; }
+.carrusel__punto {
+  display: grid;
+  place-items: center;
+  min-width: 32px; height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.carrusel__punto::before {
+  content: '';
+  width: 10px; height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+.carrusel__punto[aria-current]::before { width: 26px; background: currentColor; }
+.carrusel__punto[aria-current] { color: var(--lila); }
+.banda .carrusel__punto[aria-current] { color: var(--morado); }
+.carrusel--quieto .carrusel__flecha, .carrusel--quieto .carrusel__puntos { display: none; }
 
 /* ---------- sobre mí ---------- */
 
+.deco--estrella-sobre { width: 72px; right: 8%; top: clamp(2.5rem, 7vw, 5rem); transform: rotate(14deg); }
+
+/* Primera parte: la foto es el fondo; la capa oscura mantiene el contraste del texto crema */
 .sobre__cuerpo {
-  display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(520px, 62vw, 760px);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
 }
+.sobre__fondo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.sobre__cuerpo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(28, 22, 32, 0.94) 0%, rgba(28, 22, 32, 0.82) 50%, rgba(28, 22, 32, 0.4) 100%);
+}
+.sobre__cuerpo .sobre__texto { max-width: 42rem; }
+/* En pantallas anchas la foto va a la derecha para que Lina no quede bajo el texto */
 @media (min-width: 800px) {
-  .sobre__cuerpo { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .sobre__fondo { left: 30%; width: 70%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
 }
-.sobre__retrato { position: relative; max-width: 420px; isolation: isolate; }
-.sobre__retrato img { filter: grayscale(1) contrast(1.05); clip-path: var(--rasgado); }
-.sobre__retrato .mancha { z-index: 1; width: 45%; height: 30%; left: -6%; bottom: 10%; mix-blend-mode: multiply; }
+.sobre__cuerpo + .seccion { padding-top: 0; }
+@media (max-width: 799px) {
+  .sobre__cuerpo::before { background: linear-gradient(rgba(28, 22, 32, 0.45), rgba(28, 22, 32, 0.9) 40%); }
+}
 
 .sobre__texto p { max-width: 60ch; margin: 0 0 1.1rem; }
 .sobre__texto p:first-child {
@@ -484,55 +691,53 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   gap: 2rem;
   margin-top: clamp(2.5rem, 6vw, 4rem);
   padding-top: 1.5rem;
-  border-top: 1px solid var(--tinta);
+  border-top: 1px solid var(--crema);
 }
 @media (min-width: 760px) {
-  .indice { grid-template-columns: repeat(3, 1fr); }
+  .indice { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 }
 .indice h3 {
   margin-bottom: 0.75rem;
-  font-family: var(--f-estarcido);
+  font-family: var(--f-texto);
+  font-weight: 600;
   font-size: 1rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--rojo);
+  color: var(--rosa);
 }
 .indice ol, .indice ul { list-style: none; }
 .indice ol { counter-reset: area; }
 .indice ol li { counter-increment: area; }
-.indice ol li::before { content: counter(area, decimal-leading-zero) '  '; font-family: var(--f-maquina); color: var(--morado); white-space: pre; }
+.indice ol li::before { content: counter(area, decimal-leading-zero) '  '; font-family: var(--f-maquina); color: var(--lila); white-space: pre; }
 .indice li { padding: 0.2rem 0; }
 .indice dl { margin: 0; }
-.indice dt { font-family: var(--f-maquina); color: var(--morado); }
+.indice dt { font-weight: 600; color: var(--lila); }
 .indice dd { margin: 0 0 0.6rem; }
 
 /* ---------- lado B ---------- */
 
 .lado-b {
-  position: relative;
-  margin-top: clamp(4rem, 10vw, 8rem);
-  padding: clamp(3rem, 8vw, 6rem) var(--margen);
-  background: var(--morado);
-  color: var(--crema);
-  overflow: hidden;
+  margin-top: clamp(5rem, 11vw, 9rem);
   isolation: isolate;
+  /* recorta la "B" a los lados sin tapar los bordes rasgados */
+  overflow-x: clip;
 }
 .lado-b__letra {
   position: absolute;
   z-index: -1;
   right: -0.08em;
-  bottom: -0.2em;
+  bottom: 0;
   font-family: var(--f-titulo);
   font-size: clamp(16rem, 55vw, 44rem);
-  line-height: 1;
-  color: var(--amarillo);
+  line-height: 0.8;
+  color: var(--rosa);
   opacity: 0.9;
 }
 .lado-b > h2, .lado-b > div { max-width: var(--ancho); margin: 0 auto; }
 .lado-b > h2 {
   font-family: var(--f-titulo);
-  font-size: clamp(2.75rem, 9vw, 6.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 0.95;
   text-transform: uppercase;
   margin-bottom: 2rem;
 }
@@ -545,35 +750,47 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 .lado-b__texto {
   max-width: 34rem;
   padding: 1.5rem;
-  background: var(--morado);
+  background: var(--lila);
 }
-.lado-b__texto h3 { font-family: var(--f-titulo); font-size: clamp(2rem, 5vw, 3.25rem); text-transform: uppercase; line-height: 1; margin-bottom: 1rem; color: var(--amarillo); }
+.lado-b__texto h2 { font-family: var(--f-titulo); font-size: clamp(2rem, 5vw, 3.25rem); text-transform: uppercase; line-height: 1; margin-bottom: 1rem; }
 .lado-b__texto p { margin: 0 0 1rem; }
-.lado-b .etiqueta { color: var(--crema); }
+.lado-b__subtitulo { max-width: var(--ancho); margin: -1.25rem auto 2rem; font-family: var(--f-maquina); font-size: 1.15rem; }
 
 /* ---------- contacto ---------- */
 
-.contacto { padding-bottom: clamp(3rem, 8vw, 6rem); }
-.contacto h2 {
+.contacto {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  margin-bottom: 4rem;
+  overflow-x: clip;
+}
+@media (min-width: 860px) {
+  .contacto { grid-template-columns: auto 1fr auto; }
+  .contacto__texto { padding: 0.5rem 2.5rem; border-left: 2px solid var(--tinta); border-right: 2px solid var(--tinta); }
+}
+.contacto__titulo {
   font-family: var(--f-titulo);
-  font-size: clamp(3.5rem, 14vw, 11rem);
-  line-height: 0.85;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 0.9;
   text-transform: uppercase;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
-.contacto__texto { max-width: 40ch; font-size: 1.2rem; }
-.contacto__datos { display: grid; gap: 1.25rem; margin: 2rem 0 0; }
-.contacto__datos dt { font-family: var(--f-estarcido); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.85rem; }
-.contacto__datos dd { margin: 0; font-size: 1.25rem; font-weight: 600; }
-.contacto__correo {
-  font-family: var(--f-titulo);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 6.5vw, 4rem);
-  color: var(--rojo);
+.contacto__texto h3 { font-family: var(--f-maquina); font-size: 1.35rem; margin-bottom: 0.25rem; }
+.contacto__texto p { max-width: 36ch; margin: 0; }
+.contacto__datos { display: grid; gap: 0.75rem; margin: 0; }
+.contacto__datos dd { margin: 0; }
+.contacto__datos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.15em;
+  text-decoration: none;
 }
+.contacto__datos a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.contacto__datos img { flex: none; }
+.deco--garabato-contacto { width: 200px; right: 3%; top: 0.5rem; transform: rotate(-6deg); }
 
 /* ---------- pie ---------- */
 
@@ -582,13 +799,25 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding: 1.5rem var(--margen);
-  background: var(--tinta);
-  color: var(--crema);
-  font-family: var(--f-maquina);
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 1.5rem var(--margen) 2rem;
+  color: var(--lila);
   font-size: 0.85rem;
 }
 .pie p { margin: 0; }
+.pie a { text-decoration: none; }
+.pie a:hover { text-decoration: underline; }
+
+/* ---------- fotos de fondo ---------- */
+
+/* Franja con foto detrás del título de Proyectos; la capa oscura mantiene el contraste del texto */
+.franja { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(220px, 30vw, 380px); padding-bottom: 1rem; overflow: hidden; }
+.franja__fondo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.franja::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(28, 22, 32, 0.25), rgba(28, 22, 32, 0.9)); }
+.franja .seccion__cabecera { flex: 1; margin-bottom: 0; }
+.franja + .banda { margin-top: 2.25rem; padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+
 
 /* ---------- página de proyecto ---------- */
 
@@ -597,10 +826,10 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   margin: 0 auto;
   padding: 1rem var(--margen) clamp(3rem, 8vw, 6rem);
 }
-.volver { display: inline-block; margin-bottom: 1.5rem; font-family: var(--f-maquina); text-decoration: none; }
-.volver:hover { color: var(--rojo); }
+.volver { display: inline-block; margin-bottom: 1.5rem; font-weight: 600; text-decoration: none; }
+.volver:hover { color: var(--rosa); }
 
-.ficha__cabecera { border-bottom: 3px solid var(--tinta); padding-bottom: 1rem; }
+.ficha__cabecera { border-bottom: 2px solid var(--crema); padding-bottom: 1rem; }
 .ficha__titulo {
   font-family: var(--f-titulo);
   font-size: clamp(3.25rem, 13vw, 10rem);
@@ -617,8 +846,8 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   .ficha__cuerpo { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
 .ficha__datos { margin: 0; }
-.ficha__datos div { padding: 0.6rem 0; border-bottom: 1px solid var(--tinta); }
-.ficha__datos dt { font-family: var(--f-estarcido); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; color: var(--rojo); }
+.ficha__datos div { padding: 0.6rem 0; border-bottom: 1px solid var(--crema); }
+.ficha__datos dt { font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; color: var(--rosa); }
 .ficha__datos dd { margin: 0.15rem 0 0; font-weight: 500; }
 .ficha__texto p { max-width: 62ch; margin: 0 0 1rem; font-size: 1.1rem; }
 .ficha__galeria { margin-top: 3rem; }
@@ -627,13 +856,12 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   display: block;
   margin-top: clamp(3rem, 8vw, 5rem);
   padding: 1.5rem;
-  background: var(--tinta);
-  color: var(--crema);
+  background: var(--lila);
+  color: var(--tinta);
   text-decoration: none;
 }
-.siguiente .etiqueta { color: var(--amarillo); }
 .siguiente__titulo { display: block; font-family: var(--f-titulo); font-size: clamp(2rem, 7vw, 4.5rem); line-height: 1; text-transform: uppercase; }
-.siguiente:hover .siguiente__titulo { color: var(--amarillo); }
+.siguiente:hover .siguiente__titulo { text-decoration: underline; text-decoration-thickness: 3px; }
 
 /* ---------- celular ---------- */
 
@@ -641,16 +869,19 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
   .cabecera { padding-top: 1rem; padding-bottom: 0.75rem; }
   .menu { order: 3; flex-basis: 100%; }
   .menu ul { gap: 0.25rem 1rem; }
-  .creditos li:nth-child(odd) { transform: translateX(-0.75rem); }
-  .creditos li:nth-child(even) { transform: translateX(0.75rem); }
-  .tarjeta:nth-child(even) { transform: none; }
   .pantalla--pendiente { aspect-ratio: 16 / 9; }
+  .carrusel__flecha { width: 40px; height: 40px; font-size: 1.2rem; }
+  .carrusel__flecha--antes { left: -0.5rem; }
+  .carrusel__flecha--despues { right: -0.5rem; }
+  .deco--tira, .deco--estrella-sobre { display: none; }
+  .deco--estrella { left: auto; right: 22%; width: 48px; }
+  .deco--garabato-contacto { width: 130px; }
 }
 
 /* ---------- movimiento reducido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .carrusel__pista { scroll-behavior: auto; }
   body::after, .pantalla__etiqueta::before { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

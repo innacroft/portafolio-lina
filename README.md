@@ -7,7 +7,8 @@ Portafolio de Lina Vanessa Rodríguez Ovalle, creadora audiovisual. Es un sitio 
 ## Estructura
 
 ```
-index.html                Página principal (reel, proyectos, fotografía, sobre mí, Lado B, contacto)
+index.html                Todo el sitio en una página: nombre, reel, Proyectos, Fotografía,
+                          Lado B, Sobre mí y Contacto (el menú baja a cada sección)
 proyecto.html             Página de cada proyecto: proyecto.html?id=<id>
 data/proyectos.json       Proyectos, reel y fotos (es/en). Es lo que Lina edita.
 data/textos.json          Textos de la interfaz y "sobre mí" (es/en)
@@ -20,7 +21,8 @@ img/og-cover.jpg          Vista previa para WhatsApp y LinkedIn (1200×630)
 
 - El idioma se elige con el botón ES/EN y queda guardado en el navegador.
 - También se puede forzar con `?lang=en` en el link.
-- Los textos de las etiquetas Open Graph están en el `<head>` de `index.html`, porque WhatsApp y LinkedIn no ejecutan JS.
+- Los textos de las etiquetas Open Graph están en el `<head>` de cada HTML, porque WhatsApp y LinkedIn no ejecutan JS.
+- La cabecera (menú) y el pie están copiados en `index.html` y `proyecto.html`: si cambias el menú, cámbialo en los dos.
 
 ## Probar en local
 
@@ -36,7 +38,7 @@ Abre <http://localhost:8000>. Revisa en ancho de celular y de escritorio, en los
 1. En <https://vercel.com/new> importa el repo `innacroft/portafolio-lina`.
 2. Framework preset: **Other**. Sin build command y con output directory `.`.
 3. Deploy. Cada commit a `main` se publica solo.
-4. Si la URL final no es `https://portafolio-lina.vercel.app/`, actualiza `og:url` y `og:image` en `index.html` y `proyecto.html`.
+4. Si la URL final no es `https://portafolio-lina.vercel.app/`, actualiza `og:url` y `og:image` en todos los HTML.
 
 ## Pendientes
 

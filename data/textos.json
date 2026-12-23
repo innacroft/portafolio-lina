@@ -17,10 +17,11 @@
       "proyectos": "Proyectos",
       "fotografia": "Fotografía",
       "ladob": "Lado B",
+      "sobre": "Sobre mí",
       "contacto": "Contacto"
     },
     "idioma": {
-      "boton": "EN",
+      "boton": "EN 🇬🇧",
       "etiqueta": "Ver la página en inglés"
     },
     "marca": {
@@ -28,23 +29,18 @@
     },
     "portada": {
       "oficio": "Creadora audiovisual multidisciplinar, con una mirada sensible, inquieta y contemporánea.",
-      "creditos": [
-        "Dirección",
-        "Imagen · Sonido",
-        "Creación de contenido",
-        "Bogotá, Colombia"
-      ],
-      "practica": "Busco práctica profesional a partir de 2027"
+      "fotoAlt": "Lina Rodríguez sonriendo en set, con audífonos de sonido directo",
+      "conocer": "Conocer más →"
     },
     "reel": {
       "titulo": "Reel",
       "pendiente": "Estoy montando mi reel. Muy pronto, aquí.",
+      "completo": "Ver el reel completo con sonido en YouTube",
+      "loopEtiqueta": "Fragmento sin sonido del reel de Lina Rodríguez: escenas del cortometraje Botones",
       "etiqueta": "Reel · 1–2 min"
     },
     "proyectos": {
       "titulo": "Proyectos",
-      "destacado": "Proyecto destacado",
-      "ver": "Ver proyecto",
       "volver": "Volver a proyectos",
       "siguiente": "Siguiente proyecto",
       "rol": "Mi rol",
@@ -55,14 +51,19 @@
       "noEncontrado": "No encontré ese proyecto.",
       "galeria": "Fotos del proyecto"
     },
+    "carrusel": {
+      "anterior": "Anterior",
+      "siguiente": "Siguiente",
+      "ir": "Ir a {n}"
+    },
     "fotografia": {
       "titulo": "Fotografía",
       "intro": "Stills de set, fotos editoriales y un viaje que guardo como un diario. Lo que veo cuando no estoy rodando.",
-      "etiquetaTira": "Fotografías, se desplaza hacia los lados"
+      "etiquetaTira": "Miniaturas: elige una foto para verla en grande"
     },
     "sobre": {
       "titulo": "Sobre mí",
-      "retratoAlt": "Retrato de Lina Rodríguez (foto pendiente)",
+      "retratoAlt": "Lina Rodríguez en set, con audífonos al cuello, enrollando el cable del micrófono",
       "parrafos": [
         "Soy Lina Rodríguez. Estudio Cine y Televisión en la Universidad Jorge Tadeo Lozano, en Bogotá, y estoy en séptimo semestre.",
         "Me apasiona explorar las posibilidades de la imagen y el sonido para construir narrativas con identidad, sensibilidad y personalidad. Me interesa cómo el arte y el color crean contrastes en los personajes, y me gusta moverme entre el cine de autor y el lenguaje del videoclip: color, luz, movimiento, montaje y música.",
@@ -85,6 +86,7 @@
         { "grupo": "Sonido", "items": "Grabadoras Tascam y Zoom" },
         { "grupo": "Luz", "items": "ARRI, Nanlite y tungsteno" }
       ],
+      "experienciaTitulo": "Experiencia",
       "idiomasTitulo": "Idiomas",
       "idiomas": [
         "Español · nativo",
@@ -93,18 +95,19 @@
     },
     "ladob": {
       "titulo": "Lado B",
+      "subtitulo": "Los covers que canto y comparto en Instagram.",
       "etiqueta": "Proyecto personal",
       "enlace": "Escúchame en Instagram"
     },
     "contacto": {
-      "titulo": "Hablemos",
+      "titulo": "Contacto",
       "texto": "Si tienes una práctica, un proyecto o una idea, escríbeme.",
       "correoEtiqueta": "Correo",
-      "instagramEtiqueta": "Instagram"
+      "instagramEtiqueta": "Instagram",
+      "pregunta": "¿Hablamos?"
     },
     "pie": {
-      "derechos": "Lina Vanessa Rodríguez Ovalle",
-      "hecho": "Hecho en Bogotá"
+      "derechos": "Lina Vanessa Rodríguez Ovalle"
     }
   },
   "en": {
@@ -118,10 +121,11 @@
       "proyectos": "Projects",
       "fotografia": "Photography",
       "ladob": "B-side",
+      "sobre": "About",
       "contacto": "Contact"
     },
     "idioma": {
-      "boton": "ES",
+      "boton": "ES 🇪🇸",
       "etiqueta": "View the page in Spanish"
     },
     "marca": {
@@ -129,23 +133,18 @@
     },
     "portada": {
       "oficio": "A multidisciplinary audiovisual creator with a sensitive, restless and contemporary eye.",
-      "creditos": [
-        "Directing",
-        "Image · Sound",
-        "Content creation",
-        "Bogotá, Colombia"
-      ],
-      "practica": "Looking for a professional internship from 2027"
+      "fotoAlt": "Lina Rodríguez smiling on set, wearing location sound headphones",
+      "conocer": "Learn more →"
     },
     "reel": {
       "titulo": "Reel",
       "pendiente": "I'm cutting my reel. Coming soon, right here.",
+      "completo": "Watch the full reel with sound on YouTube",
+      "loopEtiqueta": "Silent excerpt from Lina Rodríguez's reel: scenes from the short film Botones",
       "etiqueta": "Reel · 1–2 min"
     },
     "proyectos": {
       "titulo": "Projects",
-      "destacado": "Featured project",
-      "ver": "See project",
       "volver": "Back to projects",
       "siguiente": "Next project",
       "rol": "My role",
@@ -156,14 +155,19 @@
       "noEncontrado": "I couldn't find that project.",
       "galeria": "Project photos"
     },
+    "carrusel": {
+      "anterior": "Previous",
+      "siguiente": "Next",
+      "ir": "Go to {n}"
+    },
     "fotografia": {
       "titulo": "Photography",
       "intro": "On-set stills, editorial photos and a trip I keep like a diary. What I see when I'm not shooting.",
-      "etiquetaTira": "Photographs, scrolls sideways"
+      "etiquetaTira": "Thumbnails: pick a photo to see it large"
     },
     "sobre": {
       "titulo": "About me",
-      "retratoAlt": "Portrait of Lina Rodríguez (photo coming soon)",
+      "retratoAlt": "Lina Rodríguez on set, headphones around her neck, coiling the microphone cable",
       "parrafos": [
         "I'm Lina Rodríguez. I study Film and Television at Universidad Jorge Tadeo Lozano in Bogotá, and I'm in my seventh semester.",
         "I love exploring what image and sound can do to build stories with identity, sensitivity and personality. I'm interested in how art and color create contrasts in characters, and I like moving between auteur cinema and the language of music videos: color, light, movement, editing and music.",
@@ -186,6 +190,7 @@
         { "grupo": "Sound", "items": "Tascam and Zoom recorders" },
         { "grupo": "Light", "items": "ARRI, Nanlite and tungsten" }
       ],
+      "experienciaTitulo": "Experience",
       "idiomasTitulo": "Languages",
       "idiomas": [
         "Spanish · native",
@@ -194,18 +199,19 @@
     },
     "ladob": {
       "titulo": "B-side",
+      "subtitulo": "The covers I sing and share on Instagram.",
       "etiqueta": "Personal project",
       "enlace": "Listen on Instagram"
     },
     "contacto": {
-      "titulo": "Let's talk",
+      "titulo": "Contact",
       "texto": "If you have an internship, a project or an idea, write to me.",
       "correoEtiqueta": "Email",
-      "instagramEtiqueta": "Instagram"
+      "instagramEtiqueta": "Instagram",
+      "pregunta": "Let's talk"
     },
     "pie": {
-      "derechos": "Lina Vanessa Rodríguez Ovalle",
-      "hecho": "Made in Bogotá"
+      "derechos": "Lina Vanessa Rodríguez Ovalle"
     }
   }
 }
