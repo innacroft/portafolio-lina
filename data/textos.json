@@ -18,7 +18,9 @@
       "fotografia": "Fotografía",
       "ladob": "Lado B",
       "sobre": "Sobre mí",
-      "contacto": "Contacto"
+      "contacto": "Contacto",
+      "menu": "Menú",
+      "cerrar": "Cerrar menú"
     },
     "idioma": {
       "boton": "EN 🇬🇧",
@@ -125,7 +127,9 @@
       "fotografia": "Photography",
       "ladob": "B-side",
       "sobre": "About",
-      "contacto": "Contact"
+      "contacto": "Contact",
+      "menu": "Menu",
+      "cerrar": "Close menu"
     },
     "idioma": {
       "boton": "ES 🇪🇸",

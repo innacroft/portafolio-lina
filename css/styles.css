@@ -291,6 +291,23 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 }
 .idioma:hover { background: var(--crema); color: var(--tinta); }
 
+/* Botón "Menú": solo en celular */
+.menu-boton {
+  display: none;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--crema);
+  background: transparent;
+  color: var(--crema);
+  font-family: var(--f-texto);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.menu-boton[aria-expanded="true"] .menu-boton__abrir,
+.menu-boton[aria-expanded="false"] .menu-boton__cerrar { display: none; }
+
 /* ---------- portada ---------- */
 
 .portada {
@@ -852,9 +869,38 @@ main > section.banda:first-of-type { margin-top: 2.25rem; }
 /* ---------- celular ---------- */
 
 @media (max-width: 560px) {
-  .cabecera { padding-top: 1rem; padding-bottom: 0.75rem; }
-  .menu { order: 3; flex-basis: 100%; }
-  .menu ul { gap: 0.25rem 1rem; }
+  .cabecera { padding-top: 1rem; padding-bottom: 0.75rem; flex-wrap: nowrap; gap: 0.5rem; }
+  /* Menú de celular: pantalla negra con cada sección como un papelito rasgado y torcido */
+  .menu-boton { display: block; }
+  .menu-boton, .idioma { position: relative; z-index: 160; flex-shrink: 0; white-space: nowrap; }
+  .menu { display: none; }
+  .menu-abierto { overflow: hidden; }
+  .menu-abierto .menu {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+  .menu-abierto .menu ul { flex-direction: column; align-items: center; gap: 1.4rem; }
+  .menu-abierto .menu a {
+    display: block;
+    padding: 0.9rem 1.8rem;
+    font-family: var(--f-titulo);
+    font-size: 1.6rem;
+    color: var(--tinta);
+    background: var(--crema);
+    clip-path: var(--rasgado);
+    transform: rotate(-3deg);
+    transition: transform 0.2s ease;
+  }
+  .menu-abierto .menu li:nth-child(3n+2) a { background: var(--rosa); transform: rotate(2.5deg) translateX(0.8rem); }
+  .menu-abierto .menu li:nth-child(3n) a { background: var(--lila); transform: rotate(-1.5deg) translateX(-0.6rem); }
+  .menu-abierto .menu a:hover, .menu-abierto .menu a:focus-visible { transform: rotate(0) scale(1.06); }
+  /* el clip-path recorta el contorno de foco, así que el foco se marca con color */
+  .menu-abierto .menu a:focus-visible { background: var(--morado); color: var(--crema); }
   .pantalla--pendiente { aspect-ratio: 16 / 9; }
   .carrusel__flecha { width: 40px; height: 40px; font-size: 1.2rem; }
   .carrusel__flecha--antes { left: -0.5rem; }
