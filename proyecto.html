@@ -36,7 +36,10 @@
       <span class="marca__nombre">Lina Rodríguez</span>
       <span class="marca__oficio" data-i18n="marca.oficio"></span>
     </a>
-    <nav class="menu" data-i18n-aria-label="nav.etiqueta">
+    <button class="menu-boton" type="button" data-accion="menu" aria-expanded="false" aria-controls="menu">
+      <span class="menu-boton__abrir" data-i18n="nav.menu"></span><span class="menu-boton__cerrar"><span class="oculto" data-i18n="nav.cerrar"></span><span aria-hidden="true">✕</span></span>
+    </button>
+    <nav class="menu" id="menu" data-i18n-aria-label="nav.etiqueta">
       <ul>
         <li><a href="index.html#proyectos" data-i18n="nav.proyectos"></a></li>
         <li><a href="index.html#fotografia" data-i18n="nav.fotografia"></a></li>

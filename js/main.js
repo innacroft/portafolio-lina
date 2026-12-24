@@ -503,9 +503,25 @@ function pantalla(youtube, titulo, textoPendiente, etiqueta, enBucle) {
     });
   }
 
+  // Menú de celular: el botón abre una pantalla negra con las secciones como papelitos
+  function prepararMenu() {
+    var boton = $('[data-accion="menu"]');
+    if (!boton) return;
+    function abrir(si) {
+      boton.setAttribute('aria-expanded', String(si));
+      document.body.classList.toggle('menu-abierto', si);
+    }
+    boton.addEventListener('click', function () { abrir(boton.getAttribute('aria-expanded') !== 'true'); });
+    $$('.menu a').forEach(function (a) { a.addEventListener('click', function () { abrir(false); }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-abierto')) { abrir(false); boton.focus(); }
+    });
+  }
+
   function iniciar() {
     estado.idioma = idiomaInicial();
     $$('[data-accion="idioma"]').forEach(function (b) { b.addEventListener('click', cambiarIdioma); });
+    prepararMenu();
 
     Promise.all([cargar(RUTAS.textos), cargar(RUTAS.proyectos)])
       .then(function (res) {
