@@ -404,7 +404,10 @@ body:not(.listo) main > :not(.aviso), body:not(.listo) .pie { opacity: 0; }
 }
 .pantalla iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .pantalla__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.reel .boton { margin-top: 1.25rem; }
+.reel .boton { margin: 1.25rem var(--margen) 0; }
+/* Reel a todo el ancho con franjas negras arriba y abajo, como en el cine; content-box para que las franjas no tapen los títulos del video */
+.reel { padding: 0; }
+.reel .pantalla { box-sizing: content-box; border-block: clamp(28px, 7vw, 90px) solid #000; }
 .pantalla--enlace { display: block; cursor: url('../img/deco/claqueta.svg') 24 24, pointer; }
 .pantalla--enlace:focus-visible { outline: 3px solid var(--lila); outline-offset: 4px; }
 
